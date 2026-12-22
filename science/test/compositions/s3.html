@@ -1,0 +1,238 @@
+<template>
+  <!-- S3 圆柱柱状图（紫 ②）：蚂蚁 1200 万吨 vs 人类约 6000 万吨（干重碳），标题条 + 数值标签 + 圆柱 -->
+  <style>
+    
+    @font-face { font-family: "YuantiB"; src: url("assets/fonts/YuantiSC-Bold-sub.ttf"); font-weight: 700; }
+    @font-face { font-family: "RoundB"; src: url("assets/fonts/ArialRoundedMTBold.ttf"); font-weight: 700; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    
+    #s3-bg { position: absolute; inset: 0; background: linear-gradient(180deg, #9b1e9c 0%, #7e21a5 22%, #6420a7 40%, #501ba7 60%, #48159e 80%, #46139c 100%); }
+    #s3-title { position: absolute; left: 0; top: 100px; width: 2560px; height: 104px; display: flex; justify-content: center; }
+    #s3-title-bar { height: 104px; padding: 0 46px; border-radius: 6px; background: #eb2853; box-shadow: inset 0 -4px 0 #b81d40;
+      display: flex; align-items: center; font-family: "YuantiB", sans-serif; font-size: 48px; color: #fff; letter-spacing: 2px; }
+    #s3-sub { position: absolute; left: 0; top: 226px; width: 2560px; text-align: center; font-family: "YuantiB", sans-serif; font-size: 44px; color: #d9a8f5; }
+    .s3-name { position: absolute; top: 1132px; width: 400px; text-align: center; font-family: "YuantiB", sans-serif; font-size: 50px; color: #fff; }
+    #s3-heroA { position: absolute; left: 735px; top: 723px; width: 290px; }
+    #s3-hum { position: absolute; left: 1580px; top: 98px; width: 240px; }
+    #s3-cam { position: absolute; inset: 0; }
+    #s3-q { position: absolute; left: 895px; top: 630px; width: 120px; height: 120px; border-radius: 60px; background: #fff;
+      display: flex; align-items: center; justify-content: center; font-family: "RoundB", sans-serif; font-size: 84px; color: #6b2acc; }
+    #s3-src { position: absolute; right: 80px; bottom: 60px; padding: 6px 18px; border-radius: 6px; background: #5b1fd1;
+      font-family: "RoundB", sans-serif; font-size: 37px; color: #fff; }
+    
+    .hex { position: absolute; }
+    .hex-bg { position: absolute; left: 0; top: 0; }
+    .hex-txt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 2px;
+      font-family: "RoundB", sans-serif; color: #fff; font-variant-numeric: tabular-nums; }
+    .odo { display: inline-block; overflow: hidden; vertical-align: middle; }
+    .odo .strip { display: flex; flex-direction: column; }
+    .odo .strip span { display: block; text-align: center; }
+    .odo-ch { display: inline-block; }
+    .hex-suf { font-family: "YuantiB", sans-serif; margin-left: 10px; position: relative; top: 4px; }
+
+
+  </style>
+  <div id="root" data-composition-id="s3" data-width="2560" data-height="1440">
+    <div id="s3-bg"></div>
+    <div id="s3-cam" data-layout-allow-overflow>
+    <div id="s3-title"><div id="s3-title-bar">全球干重碳（万吨）</div></div>
+    <div id="s3-sub">2022 年估算</div>
+    <div id="s3-cA" style="position:absolute;left:660px;top:828px;width:440px;height:283px">
+  <svg style="position:absolute;left:0;top:161px;overflow:visible" width="440" height="122"><ellipse cx="220" cy="61" rx="218" ry="61" fill="#3e128a"/></svg>
+  <svg style="position:absolute;left:50px;top:120px;overflow:visible" width="340" height="102"><ellipse cx="170" cy="51" rx="170" ry="51" fill="#9326e1"/>
+    <path d="M0 51 A170 51 0 0 0 68 95 L68 51 Z" fill="#ae3cea"/></svg>
+  <div id="s3-cA-body" style="position:absolute;left:50px;top:51px;width:340px;height:120px;
+    background:linear-gradient(97deg,#ae3cea 0 21%,#9326e1 21% 100%)"></div>
+  <svg id="s3-cA-top" style="position:absolute;left:50px;top:0;overflow:visible" width="340" height="102">
+    <ellipse cx="170" cy="51" rx="170" ry="51" fill="#a447ea"/>
+    <ellipse cx="170" cy="55" rx="154" ry="39" fill="#7129da"/></svg>
+</div>
+    <div id="s3-cH" style="position:absolute;left:1480px;top:348px;width:440px;height:763px">
+  <svg style="position:absolute;left:0;top:641px;overflow:visible" width="440" height="122"><ellipse cx="220" cy="61" rx="218" ry="61" fill="#3e128a"/></svg>
+  <svg style="position:absolute;left:50px;top:600px;overflow:visible" width="340" height="102"><ellipse cx="170" cy="51" rx="170" ry="51" fill="#9326e1"/>
+    <path d="M0 51 A170 51 0 0 0 68 95 L68 51 Z" fill="#ae3cea"/></svg>
+  <div id="s3-cH-body" style="position:absolute;left:50px;top:51px;width:340px;height:600px;
+    background:linear-gradient(97deg,#ae3cea 0 21%,#9326e1 21% 100%)"></div>
+  <svg id="s3-cH-top" style="position:absolute;left:50px;top:0;overflow:visible" width="340" height="102">
+    <ellipse cx="170" cy="51" rx="170" ry="51" fill="#a447ea"/>
+    <ellipse cx="170" cy="55" rx="154" ry="39" fill="#7129da"/></svg>
+</div>
+    <svg id="s3-seg1" style="position:absolute;left:1530px;top:879px;overflow:visible" width="340" height="102"><path d="M4 51 A166.0 49 0 0 0 336 51" stroke="#c88cf5" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.85"/></svg><svg id="s3-seg2" style="position:absolute;left:1530px;top:759px;overflow:visible" width="340" height="102"><path d="M4 51 A166.0 49 0 0 0 336 51" stroke="#c88cf5" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.85"/></svg><svg id="s3-seg3" style="position:absolute;left:1530px;top:639px;overflow:visible" width="340" height="102"><path d="M4 51 A166.0 49 0 0 0 336 51" stroke="#c88cf5" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.85"/></svg><svg id="s3-seg4" style="position:absolute;left:1530px;top:519px;overflow:visible" width="340" height="102"><path d="M4 51 A166.0 49 0 0 0 336 51" stroke="#c88cf5" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.85"/></svg>
+    <div id="s3-heroA"><svg viewBox="0 0 360 280" width="290" height="226" style="overflow:visible">
+  <ellipse cx="185" cy="264" rx="150" ry="15" fill="rgba(40,10,40,0.22)"/>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M178 190 Q140 214 112 262" stroke="#5e1f1a" stroke-width="11"/>
+    <path d="M200 194 Q196 228 186 262" stroke="#5e1f1a" stroke-width="11"/>
+    <path d="M220 190 Q252 220 262 262" stroke="#5e1f1a" stroke-width="11"/>
+    <path d="M186 192 Q160 226 146 262" stroke="#7a2b22" stroke-width="12"/>
+    <path d="M210 194 Q222 230 226 262" stroke="#7a2b22" stroke-width="12"/>
+    <path d="M228 188 Q270 210 296 258" stroke="#7a2b22" stroke-width="12"/>
+  </g>
+  <clipPath id="s3h-gc"><ellipse cx="108" cy="172" rx="94" ry="80"/></clipPath><g clip-path="url(#s3h-gc)"><ellipse cx="108" cy="172" rx="94" ry="80" fill="#7a2b22"/><ellipse cx="98.6" cy="162.4" rx="86.5" ry="70.4" fill="#a6402e"/><ellipse cx="72.3" cy="136.0" rx="47.0" ry="33.6" fill="#c75a3f"/></g>
+  <clipPath id="s3h-tc"><ellipse cx="206" cy="170" rx="44" ry="37"/></clipPath><g clip-path="url(#s3h-tc)"><ellipse cx="206" cy="170" rx="44" ry="37" fill="#7a2b22"/><ellipse cx="201.6" cy="165.6" rx="40.5" ry="32.6" fill="#a6402e"/><ellipse cx="189.3" cy="153.3" rx="22.0" ry="15.5" fill="#c75a3f"/></g>
+  <g id="s3h-head">
+    <g id="s3h-ant1" stroke="#a6402e" stroke-width="10" stroke-linecap="round" fill="none">
+      <path d="M252 62 Q236 20 204 16"/><circle cx="204" cy="16" r="9" fill="#a6402e" stroke="none"/></g>
+    <g id="s3h-ant2" stroke="#a6402e" stroke-width="10" stroke-linecap="round" fill="none">
+      <path d="M290 56 Q304 14 334 10"/><circle cx="334" cy="10" r="9" fill="#a6402e" stroke="none"/></g>
+    <clipPath id="s3h-hc"><ellipse cx="274" cy="120" rx="72" ry="70"/></clipPath><g clip-path="url(#s3h-hc)"><ellipse cx="274" cy="120" rx="72" ry="70" fill="#7a2b22"/><ellipse cx="266.8" cy="111.6" rx="66.2" ry="61.6" fill="#a6402e"/><ellipse cx="246.6" cy="88.5" rx="36.0" ry="29.4" fill="#c75a3f"/></g>
+    <path d="M214 98 A72 70 0 0 1 262 51" stroke="#e98a63" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g id="s3h-eyes">
+      <ellipse cx="262" cy="112" rx="9" ry="12" fill="#2a0f14"/><circle cx="265" cy="107" r="3" fill="#fff"/>
+      <ellipse cx="300" cy="108" rx="9" ry="12" fill="#2a0f14"/><circle cx="303" cy="103" r="3" fill="#fff"/>
+    </g>
+  </g>
+</svg></div>
+    <div id="s3-hum"><svg viewBox="0 0 200 300" width="240" height="360" style="overflow:visible">
+  <ellipse cx="100" cy="292" rx="82" ry="10" fill="rgba(20,0,40,0.35)"/>
+  <g fill="#2d3259"><rect x="66" y="210" width="30" height="82" rx="14"/><rect x="104" y="210" width="30" height="82" rx="14"/></g>
+  <rect x="44" y="118" width="112" height="118" rx="50" fill="#b5531d"/>
+  <rect x="40" y="114" width="112" height="114" rx="48" fill="#eb6623"/>
+  <ellipse cx="74" cy="146" rx="22" ry="20" fill="#f48a4c"/>
+  <rect x="22" y="128" width="28" height="86" rx="14" fill="#c4521b"/><rect x="150" y="128" width="28" height="86" rx="14" fill="#c4521b"/>
+  <circle cx="100" cy="72" r="50" fill="#d9946a"/><circle cx="96" cy="68" r="47" fill="#f2b58c"/><circle cx="82" cy="54" r="20" fill="#f7c9a6"/>
+  <path d="M52 66 Q54 20 102 20 Q146 22 150 64 Q128 44 100 46 Q72 46 52 66 Z" fill="#2d3259"/>
+  <g id="hum-eyes"><ellipse cx="84" cy="78" rx="6" ry="8" fill="#22152a"/><ellipse cx="118" cy="78" rx="6" ry="8" fill="#22152a"/></g>
+</svg></div>
+    <div style="position:absolute;left:730px;top:981px"><div id="s3-labA" class="hex" style="width:300px;height:138px">
+  <svg class="hex-bg" width="300" height="138" viewBox="0 0 300 138" style="overflow:visible">
+    <polygon points="44,0 256,0 300,69 256,138 44,138 0,69" fill="#da1bab" stroke="#da1bab" stroke-width="18" stroke-linejoin="round"/>
+    <polygon points="44,0 256,0 300,69 256,138 44,138 0,69" transform="translate(0 132) scale(1 0.045)" fill="#a80f84"/>
+  </svg>
+  <div class="hex-txt" style="font-size:90px;line-height:99px"><span class="odo" data-layout-allow-overflow style="height:99px"><span class="strip" id="s3-labA-d0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo" data-layout-allow-overflow style="height:99px"><span class="strip" id="s3-labA-d1"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo" data-layout-allow-overflow style="height:99px"><span class="strip" id="s3-labA-d2"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo" data-layout-allow-overflow style="height:99px"><span class="strip" id="s3-labA-d3"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></div>
+</div></div>
+    <div style="position:absolute;left:1550px;top:981px"><div id="s3-labH" class="hex" style="width:300px;height:138px">
+  <svg class="hex-bg" width="300" height="138" viewBox="0 0 300 138" style="overflow:visible">
+    <polygon points="44,0 256,0 300,69 256,138 44,138 0,69" fill="#da1bab" stroke="#da1bab" stroke-width="18" stroke-linejoin="round"/>
+    <polygon points="44,0 256,0 300,69 256,138 44,138 0,69" transform="translate(0 132) scale(1 0.045)" fill="#a80f84"/>
+  </svg>
+  <div class="hex-txt" style="font-size:90px;line-height:99px"><span class="odo" data-layout-allow-overflow style="height:99px"><span class="strip" id="s3-labH-d0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo" data-layout-allow-overflow style="height:99px"><span class="strip" id="s3-labH-d1"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo" data-layout-allow-overflow style="height:99px"><span class="strip" id="s3-labH-d2"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo" data-layout-allow-overflow style="height:99px"><span class="strip" id="s3-labH-d3"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></div>
+</div></div>
+    <div class="s3-name" id="s3-nA" style="left:680px">蚂蚁</div>
+    <div class="s3-name" id="s3-nH" style="left:1500px">人类</div>
+    <div style="position:absolute;left:1040px;top:680px"><div id="s3-labM" class="hex" style="width:400px;height:138px">
+  <svg class="hex-bg" width="400" height="138" viewBox="0 0 400 138" style="overflow:visible">
+    <polygon points="44,0 356,0 400,69 356,138 44,138 0,69" fill="#eb6623" stroke="#eb6623" stroke-width="18" stroke-linejoin="round"/>
+    <polygon points="44,0 356,0 400,69 356,138 44,138 0,69" transform="translate(0 132) scale(1 0.045)" fill="#b84a14"/>
+  </svg>
+  <div class="hex-txt" style="font-size:90px;line-height:99px"><span class="odo" data-layout-allow-overflow style="height:99px"><span class="strip" id="s3-labM-d0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo-ch">.</span><span class="odo" data-layout-allow-overflow style="height:99px"><span class="strip" id="s3-labM-d2"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo" data-layout-allow-overflow style="height:99px"><span class="strip" id="s3-labM-d3"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="hex-suf" style="font-size:52px">毫克</span></div>
+</div></div>
+    <div id="s3-q">?</div>
+    </div>
+    <div id="s3-src">PNAS 2022</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+// 数据场景镜头锁死；标题条和标签弹出都是 0.23 + 0.23 秒（说明书第 5 节）
+tl.fromTo("#s3-title-bar", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1.11, duration: 0.23, ease: "power1.out" }, 0.570);
+tl.to("#s3-title-bar", { scale: 1, duration: 0.3, ease: "sine.inOut" }, 0.800);
+tl.fromTo("#s3-sub", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.820);
+// 蚂蚁柱：开场就长，主角骑在顶上
+tl.fromTo("#s3-cA-body", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.6, ease: "power2.out" }, 0.470);
+tl.fromTo("#s3-cA-top", { y: 120 }, { y: 0, duration: 0.6, ease: "power2.out" }, 0.470);
+tl.fromTo("#s3-heroA", { y: 120 }, { y: 0, duration: 0.6, ease: "power2.out" }, 0.470);
+tl.fromTo("#s3-labA", { scaleX: 0, transformOrigin: "50% 50%" }, { scaleX: 1, duration: 0.25, ease: "power2.out" }, 1.020);
+tl.to("#s3-labA-d0", { y: -99, duration: 0.12, ease: "power2.out" }, 1.270);
+tl.to("#s3-labA-d1", { y: -99, duration: 0.12, ease: "power2.out" }, 1.270);
+tl.to("#s3-labA-d1", { y: -198, duration: 0.12, ease: "power2.out" }, 1.420);
+tl.fromTo("#s3-nA", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1.11, duration: 0.23, ease: "power1.out" }, 1.120);
+tl.to("#s3-nA", { scale: 1, duration: 0.3, ease: "sine.inOut" }, 1.350);
+// “人类”出口时长人类柱（5 倍高）
+tl.fromTo("#s3-cH-body", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.8, ease: "power2.out" }, 1.220);
+tl.fromTo("#s3-cH-top", { y: 600 }, { y: 0, duration: 0.8, ease: "power2.out" }, 1.220);
+tl.fromTo("#s3-hum", { y: 600, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power2.out" }, 1.220);
+tl.fromTo("#s3-labH", { scaleX: 0, transformOrigin: "50% 50%" }, { scaleX: 1, duration: 0.25, ease: "power2.out" }, 1.850);
+tl.to("#s3-labH-d0", { y: -99, duration: 0.12, ease: "power2.out" }, 2.100);
+tl.to("#s3-labH-d0", { y: -198, duration: 0.12, ease: "power2.out" }, 2.250);
+tl.to("#s3-labH-d0", { y: -297, duration: 0.12, ease: "power2.out" }, 2.400);
+tl.to("#s3-labH-d0", { y: -396, duration: 0.12, ease: "power2.out" }, 2.550);
+tl.to("#s3-labH-d0", { y: -495, duration: 0.12, ease: "power2.out" }, 2.700);
+tl.to("#s3-labH-d0", { y: -594, duration: 0.12, ease: "power2.out" }, 2.850);
+tl.fromTo("#s3-nH", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1.11, duration: 0.23, ease: "power1.out" }, 1.950);
+tl.to("#s3-nH", { scale: 1, duration: 0.3, ease: "sine.inOut" }, 2.180);
+// “五分之一”：人类柱上一格一格亮出 4 条分隔线，每格正好一根蚂蚁柱高
+tl.fromTo("#s3-seg1", { opacity: 0, scaleX: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scaleX: 1, duration: 0.2, ease: "back.out(2)" }, 2.700);
+tl.fromTo("#s3-seg2", { opacity: 0, scaleX: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scaleX: 1, duration: 0.2, ease: "back.out(2)" }, 2.820);
+tl.fromTo("#s3-seg3", { opacity: 0, scaleX: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scaleX: 1, duration: 0.2, ease: "back.out(2)" }, 2.940);
+tl.fromTo("#s3-seg4", { opacity: 0, scaleX: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scaleX: 1, duration: 0.2, ease: "back.out(2)" }, 3.060);
+// “一毫克出头”：主角旁边弹出 1.24 毫克
+tl.fromTo("#s3-labM", { scaleX: 0, transformOrigin: "50% 50%" }, { scaleX: 1, duration: 0.25, ease: "power2.out" }, 5.150);
+tl.to("#s3-labM-d0", { y: -99, duration: 0.12, ease: "power2.out" }, 5.400);
+tl.to("#s3-labM-d2", { y: -99, duration: 0.12, ease: "power2.out" }, 5.400);
+tl.to("#s3-labM-d2", { y: -198, duration: 0.12, ease: "power2.out" }, 5.550);
+tl.to("#s3-labM-d3", { y: -99, duration: 0.12, ease: "power2.out" }, 5.400);
+tl.to("#s3-labM-d3", { y: -198, duration: 0.12, ease: "power2.out" }, 5.550);
+tl.to("#s3-labM-d3", { y: -297, duration: 0.12, ease: "power2.out" }, 5.700);
+tl.to("#s3-labM-d3", { y: -396, duration: 0.12, ease: "power2.out" }, 5.850);
+// “怎么会这么多？”：主角抬头看人类柱，问号弹出
+tl.to("#s3h-head", { rotation: -9, svgOrigin: "250 170", duration: 0.4, ease: "power2.inOut" }, 7.200);
+tl.fromTo("#s3-q", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1.11, duration: 0.23, ease: "power1.out" }, 8.000);
+tl.to("#s3-q", { scale: 1, duration: 0.3, ease: "sine.inOut" }, 8.230);
+tl.fromTo("#s3-q", { y: 0 }, { y: -12, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 8.550);
+// “而一只蚂蚁晒干”：一刀切到近景（镜头 1.4 倍对准主角和 1.24 毫克），之后锁死
+tl.set("#s3-cam", { scale: 1.4, x: -243, y: -456, transformOrigin: "0px 0px" }, 3.650);
+// 待机：主角和人呼吸、眨眼；触角每 1.2 秒抖一下；人轻轻左右晃
+tl.set("#s3-heroA", { transformOrigin: "50% 100%" }, 1.120);
+tl.to("#s3-heroA", { scaleY: 1.02, scaleX: 0.9920, duration: 1.25, ease: "sine.inOut", yoyo: true, repeat: 6 }, 1.120);
+gsap.set("#s3-heroA", { rotation: 0, transformOrigin: "50% 100%" });
+tl.to("#s3-heroA", { rotation: 3, duration: 0.4, ease: "sine.inOut" }, 1.220);
+tl.to("#s3-heroA", { rotation: -3, duration: 0.6, ease: "sine.inOut" }, 1.620);
+tl.to("#s3-heroA", { rotation: 0, duration: 0.3, ease: "sine.inOut" }, 2.220);
+tl.to("#s3-heroA", { rotation: 3, duration: 0.4, ease: "sine.inOut" }, 3.620);
+tl.to("#s3-heroA", { rotation: -3, duration: 0.6, ease: "sine.inOut" }, 4.020);
+tl.to("#s3-heroA", { rotation: 0, duration: 0.3, ease: "sine.inOut" }, 4.620);
+tl.to("#s3-heroA", { rotation: 3, duration: 0.4, ease: "sine.inOut" }, 6.020);
+tl.to("#s3-heroA", { rotation: -3, duration: 0.6, ease: "sine.inOut" }, 6.420);
+tl.to("#s3-heroA", { rotation: 0, duration: 0.3, ease: "sine.inOut" }, 7.020);
+tl.to("#s3-heroA", { rotation: 3, duration: 0.4, ease: "sine.inOut" }, 8.420);
+tl.to("#s3-heroA", { rotation: -3, duration: 0.6, ease: "sine.inOut" }, 8.820);
+tl.to("#s3-heroA", { rotation: 0, duration: 0.3, ease: "sine.inOut" }, 9.420);
+tl.set("#s3-hum", { transformOrigin: "50% 100%" }, 2.100);
+tl.to("#s3-hum", { scaleY: 1.02, scaleX: 0.9920, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 4 }, 2.100);
+tl.fromTo("#s3-hum", { rotation: -2.5, transformOrigin: "50% 100%" }, { rotation: 2.5, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 9 }, 2.100);
+tl.to("#s3h-eyes", { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, ease: "power1.in" }, 2.400);
+tl.to("#s3h-eyes", { scaleY: 1, duration: 0.08, ease: "power1.out" }, 2.470);
+tl.to("#s3h-eyes", { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, ease: "power1.in" }, 5.200);
+tl.to("#s3h-eyes", { scaleY: 1, duration: 0.08, ease: "power1.out" }, 5.270);
+tl.to("#s3h-eyes", { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, ease: "power1.in" }, 8.400);
+tl.to("#s3h-eyes", { scaleY: 1, duration: 0.08, ease: "power1.out" }, 8.470);
+tl.to("#hum-eyes", { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, ease: "power1.in" }, 3.200);
+tl.to("#hum-eyes", { scaleY: 1, duration: 0.08, ease: "power1.out" }, 3.270);
+tl.to("#hum-eyes", { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, ease: "power1.in" }, 6.000);
+tl.to("#hum-eyes", { scaleY: 1, duration: 0.08, ease: "power1.out" }, 6.070);
+tl.to("#s3h-ant1", { rotation: -10, svgOrigin: "252 62", duration: 0.16, ease: "power2.out" }, 1.100);
+tl.to("#s3h-ant1", { rotation: 0, svgOrigin: "252 62", duration: 0.3, ease: "sine.inOut" }, 1.260);
+tl.to("#s3h-ant1", { rotation: -10, svgOrigin: "252 62", duration: 0.16, ease: "power2.out" }, 2.300);
+tl.to("#s3h-ant1", { rotation: 0, svgOrigin: "252 62", duration: 0.3, ease: "sine.inOut" }, 2.460);
+tl.to("#s3h-ant1", { rotation: -10, svgOrigin: "252 62", duration: 0.16, ease: "power2.out" }, 3.500);
+tl.to("#s3h-ant1", { rotation: 0, svgOrigin: "252 62", duration: 0.3, ease: "sine.inOut" }, 3.660);
+tl.to("#s3h-ant1", { rotation: -10, svgOrigin: "252 62", duration: 0.16, ease: "power2.out" }, 4.700);
+tl.to("#s3h-ant1", { rotation: 0, svgOrigin: "252 62", duration: 0.3, ease: "sine.inOut" }, 4.860);
+tl.to("#s3h-ant1", { rotation: -10, svgOrigin: "252 62", duration: 0.16, ease: "power2.out" }, 5.900);
+tl.to("#s3h-ant1", { rotation: 0, svgOrigin: "252 62", duration: 0.3, ease: "sine.inOut" }, 6.060);
+tl.to("#s3h-ant1", { rotation: -10, svgOrigin: "252 62", duration: 0.16, ease: "power2.out" }, 7.100);
+tl.to("#s3h-ant1", { rotation: 0, svgOrigin: "252 62", duration: 0.3, ease: "sine.inOut" }, 7.260);
+tl.to("#s3h-ant1", { rotation: -10, svgOrigin: "252 62", duration: 0.16, ease: "power2.out" }, 8.300);
+tl.to("#s3h-ant1", { rotation: 0, svgOrigin: "252 62", duration: 0.3, ease: "sine.inOut" }, 8.460);
+tl.to("#s3h-ant1", { rotation: -10, svgOrigin: "252 62", duration: 0.16, ease: "power2.out" }, 9.500);
+tl.to("#s3h-ant1", { rotation: 0, svgOrigin: "252 62", duration: 0.3, ease: "sine.inOut" }, 9.660);
+tl.to("#s3h-ant2", { rotation: 9, svgOrigin: "290 56", duration: 0.16, ease: "power2.out" }, 1.700);
+tl.to("#s3h-ant2", { rotation: 0, svgOrigin: "290 56", duration: 0.3, ease: "sine.inOut" }, 1.860);
+tl.to("#s3h-ant2", { rotation: 9, svgOrigin: "290 56", duration: 0.16, ease: "power2.out" }, 2.900);
+tl.to("#s3h-ant2", { rotation: 0, svgOrigin: "290 56", duration: 0.3, ease: "sine.inOut" }, 3.060);
+tl.to("#s3h-ant2", { rotation: 9, svgOrigin: "290 56", duration: 0.16, ease: "power2.out" }, 4.100);
+tl.to("#s3h-ant2", { rotation: 0, svgOrigin: "290 56", duration: 0.3, ease: "sine.inOut" }, 4.260);
+tl.to("#s3h-ant2", { rotation: 9, svgOrigin: "290 56", duration: 0.16, ease: "power2.out" }, 5.300);
+tl.to("#s3h-ant2", { rotation: 0, svgOrigin: "290 56", duration: 0.3, ease: "sine.inOut" }, 5.460);
+tl.to("#s3h-ant2", { rotation: 9, svgOrigin: "290 56", duration: 0.16, ease: "power2.out" }, 6.500);
+tl.to("#s3h-ant2", { rotation: 0, svgOrigin: "290 56", duration: 0.3, ease: "sine.inOut" }, 6.660);
+tl.to("#s3h-ant2", { rotation: 9, svgOrigin: "290 56", duration: 0.16, ease: "power2.out" }, 7.700);
+tl.to("#s3h-ant2", { rotation: 0, svgOrigin: "290 56", duration: 0.3, ease: "sine.inOut" }, 7.860);
+tl.to("#s3h-ant2", { rotation: 9, svgOrigin: "290 56", duration: 0.16, ease: "power2.out" }, 8.900);
+tl.to("#s3h-ant2", { rotation: 0, svgOrigin: "290 56", duration: 0.3, ease: "sine.inOut" }, 9.060);
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN" data-resolution="landscape-1440p">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=2560, height=1440" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* 拼贴讲解风格试样：小费为什么越给越多。数字和版式来自 ../STYLE.md，事实和素材出处见 SOURCES.md */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 2560px; height: 1440px; overflow: hidden; background: #F7F7EC; }
+      #root { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="24.5813" data-width="2560" data-height="1440">
+      <div id="title" data-composition-id="title" data-composition-src="compositions/title.html" data-start="0" data-duration="2.498"
+        data-track-index="1" data-track-kind="graphics" data-width="2560" data-height="1440" style="z-index:4"></div>
+      <div id="board" data-composition-id="board" data-composition-src="compositions/board.html" data-start="2.498" data-duration="17.0833"
+        data-track-index="2" data-track-kind="graphics" data-width="2560" data-height="1440" style="z-index:1"></div>
+      <div id="doc" data-composition-id="doc" data-composition-src="compositions/doc.html" data-start="7.998" data-duration="3.6667"
+        data-track-index="3" data-track-kind="graphics" data-width="2560" data-height="1440" style="z-index:3"></div>
+      <div id="map" data-composition-id="map" data-composition-src="compositions/map.html" data-start="19.5813" data-duration="5.0"
+        data-track-index="4" data-track-kind="graphics" data-width="2560" data-height="1440" style="z-index:2"></div>
+      <div id="caps" data-composition-id="caps" data-composition-src="compositions/caps.html" data-start="0" data-duration="24.5813"
+        data-track-index="6" data-track-kind="captions" data-width="2560" data-height="1440" style="z-index:8"></div>
+      <!-- 克隆声配音，每句一条（video-toolkit voice.py 产出） -->
+      <audio id="vo-v1" class="clip" src="assets/vo/v1.wav" data-start="2.6" data-duration="2.614" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-v2" class="clip" src="assets/vo/v2.wav" data-start="5.45" data-duration="2.382" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-v3" class="clip" src="assets/vo/v3.wav" data-start="8.2" data-duration="3.306" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-v4" class="clip" src="assets/vo/v4.wav" data-start="11.85" data-duration="2.882" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-v5" class="clip" src="assets/vo/v5.wav" data-start="14.95" data-duration="4.586" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-v6" class="clip" src="assets/vo/v6.wav" data-start="19.75" data-duration="3.944" data-track-index="10" data-volume="1"></audio>
+      <!-- 音效：本地合成（打字机按键、纸张轻拍、甩镜风声、荧光笔、记号笔），比人声低 12 dB 以上 -->
+      <audio id="sfx" class="clip" src="assets/sfx.wav" data-start="0" data-duration="24.5813" data-track-index="11" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

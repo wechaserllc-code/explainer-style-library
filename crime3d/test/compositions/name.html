@@ -1,0 +1,45 @@
+<template>
+  <!-- 人名镜头：Seedream 车库背影静帧（离线冷雾调色），慢推 1.2%/秒（原片 c2 实测 1.18%/秒）。
+       人名大字：中心 24%H、120px 奶油色；从中心往外毛边显出（0.48 秒、隔帧更新，原片 c2 实测）+ 由糊到清 0.32 秒 + 字距收紧；
+       镜头式径向色差：红、绿、蓝三份字相加，红的以画面中心放大 0.0027、蓝的缩小 0.0027（±31%W 处红蓝错 3.4px，原片 c2 实测；背景静帧离线同样处理）+ 柔光。由 tools/build.py 生成 -->
+  <style>
+    @font-face { font-family: "PFSemi"; src: url("assets/fonts/PingFangSC-Semibold-sub.ttf"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #090B0F; }
+    #nm-bg { position: absolute; left: 0; top: 0; width: 2560px; height: 1440px; transform-origin: 50% 46%; }
+    #nm-wrap { position: absolute; left: 0; top: 251px; width: 2560px; height: 190px;
+      -webkit-mask-image: url("assets/tex/grunge.png"); -webkit-mask-repeat: no-repeat; -webkit-mask-position: 50% 50%; -webkit-mask-size: 0% 300%;
+      mask-image: url("assets/tex/grunge.png"); mask-repeat: no-repeat; mask-position: 50% 50%; mask-size: 0% 300%; }
+    #nt-in { position: absolute; left: 0; top: 0; width: 2560px; height: 190px; transform-origin: 50% 50%; }
+    .nt { position: absolute; left: 0; top: 0; width: 2560px; height: 190px; text-align: center; font-family: "PFSemi"; font-size: 140px; line-height: 190px;
+      letter-spacing: -0.02em; white-space: nowrap; }
+    .nt { mix-blend-mode: plus-lighter; transform-origin: 1280px 469px; }
+    #nt-r { color: rgb(223,0,0); text-shadow: 0 0 26px rgba(223,0,0,0.42), 0 0 8px rgba(223,0,0,0.30); transform: scale(1.0027); }
+    #nt-g { color: rgb(0,213,0); text-shadow: 0 0 26px rgba(0,213,0,0.42), 0 0 8px rgba(0,213,0,0.30); }
+    #nt-b { color: rgb(0,0,186); text-shadow: 0 0 26px rgba(0,0,186,0.42), 0 0 8px rgba(0,0,186,0.30); transform: scale(0.9973); }
+  </style>
+  <div id="root" data-composition-id="name" data-width="2560" data-height="1440">
+    <img id="nm-bg" class="clip" src="assets/img/garage.jpg" data-start="0" data-duration="3.15" data-track-index="1" alt="" data-layout-allow-overflow />
+    <div id="nm-title" class="clip" data-start="0.35" data-duration="2.8" data-track-index="2">
+      <div id="nm-wrap" data-layout-allow-overlap>
+        <div id="nt-in">
+          <div id="nt-g" class="nt">布鲁诺·理查德·豪普特曼</div>
+          <div id="nt-r" class="nt" data-layout-ignore>布鲁诺·理查德·豪普特曼</div>
+          <div id="nt-b" class="nt" data-layout-ignore>布鲁诺·理查德·豪普特曼</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#nm-bg", { scale: 1.0 }, { scale: 1.0378, duration: 3.15, ease: "none" }, 0);
+      // 从中心往外横向显出：遮罩宽 0→66%（字宽约 58%W），0.6 秒、隔帧更新（steps 9）→ 字宽 10→90% 约 0.45 秒（原片 c2 实测 0.48）
+      tl.fromTo("#nm-wrap", { webkitMaskSize: "0% 300%", maskSize: "0% 300%" }, { webkitMaskSize: "66% 300%", maskSize: "66% 300%", duration: 0.6, ease: "steps(9)" }, 0.35);
+      tl.set("#nm-wrap", { webkitMaskSize: "400% 400%", maskSize: "400% 400%" }, 0.97);
+      tl.fromTo("#nm-wrap", { filter: "blur(9px)" }, { filter: "blur(0px)", duration: 0.45, ease: "none" }, 0.35);
+      tl.fromTo("#nt-in", { scale: 1.05 }, { scale: 1.0, duration: 0.5, ease: "power2.out" }, 0.35);  // 收紧（不动字距，check 会报字距动画抖）
+      tl.set({}, {}, 3.15);
+      window.__timelines["name"] = tl;
+    })();
+  </script>
+</template>

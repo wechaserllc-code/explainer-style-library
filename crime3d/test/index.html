@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" data-resolution="landscape-1440p">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=2560, height=1440" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* 3D 罪案重现风格试样（fix3）：林白案赎金金券怎么追到人。数字和版式来自 ../STYLE.md，事实出处见 SOURCES.md；由 tools/build.py 生成 */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 2560px; height: 1440px; overflow: hidden; background: #090B0F; }
+      #root { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="22.3" data-width="2560" data-height="1440">
+      <div id="stage" data-composition-id="stage" data-composition-src="compositions/stage.html" data-start="0" data-duration="15.45"
+        data-track-index="1" data-track-kind="graphics" data-width="2560" data-height="1440" style="z-index:1"></div>
+      <div id="name" data-composition-id="name" data-composition-src="compositions/name.html" data-start="15.45" data-duration="3.15"
+        data-track-index="2" data-track-kind="graphics" data-width="2560" data-height="1440" style="z-index:2"></div>
+      <div id="verdict" data-composition-id="verdict" data-composition-src="compositions/verdict.html" data-start="18.6" data-duration="3.7"
+        data-track-index="3" data-track-kind="graphics" data-width="2560" data-height="1440" style="z-index:2"></div>
+      <div id="grade" data-composition-id="grade" data-composition-src="compositions/grade.html" data-start="0" data-duration="22.3"
+        data-track-index="4" data-track-kind="graphics" data-width="2560" data-height="1440" style="z-index:5"></div>
+      <div id="caps" data-composition-id="caps" data-composition-src="compositions/caps.html" data-start="0" data-duration="22.3"
+        data-track-index="5" data-track-kind="captions" data-width="2560" data-height="1440" style="z-index:8"></div>
+      <!-- 克隆声配音，每句一条（video-toolkit voice.py 产出） -->
+      <audio id="vo-v1" class="clip" src="assets/vo/v1.wav" data-start="0.3" data-duration="3.156" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-v2" class="clip" src="assets/vo/v2.wav" data-start="3.7" data-duration="2.33" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-v3" class="clip" src="assets/vo/v3.wav" data-start="6.85" data-duration="2.886" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-v4" class="clip" src="assets/vo/v4.wav" data-start="9.85" data-duration="5.567" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-v5" class="clip" src="assets/vo/v5.wav" data-start="15.7" data-duration="2.809" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-v6" class="clip" src="assets/vo/v6.wav" data-start="18.85" data-duration="2.27" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

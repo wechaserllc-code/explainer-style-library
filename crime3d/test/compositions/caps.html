@@ -1,0 +1,35 @@
+<template>
+  <!-- 字幕：苹方 Semibold 54px，白字 + 2px 黑描边 + 柔和黑影 + 贴字的 35% 黑柔边底（地图这种花底、很暗的底上都看得清）；中心 90%H，单行 ≤16 字。
+       右上标签 37px、60% 黑底；来源小字 37px。由 tools/build.py 生成 -->
+  <style>
+    @font-face { font-family: "PFSemi"; src: url("assets/fonts/PingFangSC-Semibold-sub.ttf"); }
+    @font-face { font-family: "PFMed"; src: url("assets/fonts/PingFangSC-Medium-sub.ttf"); }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .cap { position: absolute; left: 0; width: 2560px; top: 1258px; height: 76px; text-align: center; font-family: "PFSemi"; font-size: 54px; line-height: 76px; letter-spacing: 1px; }
+    .cap span { color: #FFFFFF; -webkit-text-stroke: 4px #000000; paint-order: stroke fill; padding: 0 18px; border-radius: 14px;
+      background: rgba(0,0,0,0.35); box-shadow: 0 0 22px 14px rgba(0,0,0,0.35); text-shadow: 0 0 14px rgba(0,0,0,0.85), 0 3px 8px rgba(0,0,0,0.7); }
+    .tag { position: absolute; right: 38px; top: 28px; height: 60px; padding: 0 22px; font-family: "PFMed"; font-size: 37px; line-height: 60px; color: rgba(255,255,255,0.92); background: rgba(0,0,0,0.6); border-radius: 4px; }
+    .cr { position: absolute; font-family: "PFMed"; font-size: 37px; line-height: 50px; color: rgba(240,236,226,0.72); text-shadow: 0 1px 2px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.7); white-space: nowrap; }
+    #cr-map { right: 38px; bottom: 30px; }
+    #cr-board { left: 60px; top: 40px; }
+  </style>
+  <div id="root" data-composition-id="caps" data-width="2560" data-height="1440">
+    <div id="tag-ai" class="clip tag" data-start="0" data-duration="3" data-track-index="2">AI 生成画面和配音</div>
+    <div id="tag-demo" class="clip tag" data-start="5.42" data-duration="13.18" data-track-index="2">示意重建</div>
+    <div id="cr-map" class="clip cr" data-start="0.0" data-duration="6.7" data-track-index="3">底图：Natural Earth、美国人口普查局（公有领域）</div>
+    <div id="cr-board" class="clip cr" data-start="6.7" data-duration="8.75" data-track-index="3">金券：1928 年版 10 美元同款样张，非赎金原券（公有领域）<br />告示：1933 年行政令 6102 号（美国政府印刷局，公有领域）</div>
+    <div id="cap-v2-0" class="clip cap" data-start="3.75" data-duration="2.43" data-track-index="1" data-layout-allow-caption-zone><span>警方顺着一张金券 找到了这里</span></div>
+    <div id="cap-v3-0" class="clip cap" data-start="6.9" data-duration="2.9" data-track-index="1" data-layout-allow-caption-zone><span>两年前那笔赎金 编号全被记了下来</span></div>
+    <div id="cap-v4-0" class="clip cap" data-start="9.9" data-duration="2.784" data-track-index="1" data-layout-allow-caption-zone><span>他用其中一张10美元金券加油</span></div>
+    <div id="cap-v4-1" class="clip cap" data-start="12.684" data-duration="2.883" data-track-index="1" data-layout-allow-caption-zone><span>店员起疑 在钞票边上抄下了车牌</span></div>
+    <div id="cap-v5-0" class="clip cap" data-start="15.75" data-duration="2.909" data-track-index="1" data-layout-allow-caption-zone><span>车库里 搜出一万四千多美元赎金</span></div>
+    <div id="cap-v6-0" class="clip cap" data-start="18.9" data-duration="2.37" data-track-index="1" data-layout-allow-caption-zone><span>1935年2月 他被判有罪</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 22.3);
+      window.__timelines["caps"] = tl;
+    })();
+  </script>
+</template>

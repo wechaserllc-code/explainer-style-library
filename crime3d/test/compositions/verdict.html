@@ -1,0 +1,31 @@
+<template>
+  <!-- 判决卡：纯黑底，判决句逐字出现（每秒 12 字，说明书第 8 节），下面一行来源。由 tools/build.py 生成 -->
+  <style>
+    @font-face { font-family: "SongB"; src: url("assets/fonts/SongtiSC-Bold-sub.ttf"); }
+    @font-face { font-family: "PFMed"; src: url("assets/fonts/PingFangSC-Medium-sub.ttf"); }
+    #root { position: absolute; inset: 0; background: #050607; }
+    #vc-line { position: absolute; left: 0; width: 2560px; top: 612px; height: 100px; text-align: center; font-family: "SongB"; font-size: 72px; line-height: 100px; color: #E8E4D8; white-space: nowrap; }
+    .vch { opacity: 0; }
+    #vc-src { position: absolute; left: 0; width: 2560px; top: 775px; height: 48px; text-align: center; font-family: "PFMed"; font-size: 37px; line-height: 48px; color: rgba(232,228,216,0.6); }
+  </style>
+  <div id="root" data-composition-id="verdict" data-width="2560" data-height="1440">
+    <div id="vc-line" class="clip" data-start="0" data-duration="3.7" data-track-index="1"><span id="vc0" class="vch">陪</span><span id="vc1" class="vch">审</span><span id="vc2" class="vch">团</span><span id="vc3" class="vch">裁</span><span id="vc4" class="vch">定</span><span id="vc5" class="vch">：</span><span id="vc6" class="vch">有</span><span id="vc7" class="vch">罪</span></div>
+    <div id="vc-src" class="clip" data-start="0.967" data-duration="2.733" data-track-index="2">1935 年 2 月 13 日 · 来源：纽约市市政档案馆</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#vc0", { opacity: 1 }, 0.15);
+      tl.set("#vc1", { opacity: 1 }, 0.233);
+      tl.set("#vc2", { opacity: 1 }, 0.317);
+      tl.set("#vc3", { opacity: 1 }, 0.4);
+      tl.set("#vc4", { opacity: 1 }, 0.483);
+      tl.set("#vc5", { opacity: 1 }, 0.567);
+      tl.set("#vc6", { opacity: 1 }, 0.65);
+      tl.set("#vc7", { opacity: 1 }, 0.733);
+      tl.fromTo("#vc-src", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 0.967);
+      tl.set({}, {}, 3.7);
+      window.__timelines["verdict"] = tl;
+    })();
+  </script>
+</template>

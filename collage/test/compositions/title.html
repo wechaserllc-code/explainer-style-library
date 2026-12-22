@@ -1,0 +1,38 @@
+<template>
+  <style>
+    @font-face { font-family: "SongBlack"; src: url("assets/fonts/SongtiSC-Black-sub.ttf"); }
+    @font-face { font-family: "SongBold"; src: url("assets/fonts/SongtiSC-Bold-sub.ttf"); }
+    @font-face { font-family: "PFMed"; src: url("assets/fonts/PingFangSC-Medium-sub.ttf"); }
+    @font-face { font-family: "CharterB"; src: url("assets/fonts/Charter-Bold-sub.ttf"); }
+    @font-face { font-family: "Hand"; src: url("assets/fonts/HannotateSC-Bold-sub.ttf"); }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .paper { position: absolute; inset: 0; background: #F7F7EC; }
+    #t-photo { position: absolute; left: 1660px; top: 250px; width: 720px; height: 795px; }
+    .tline { position: absolute; left: 102px; font-family: "SongBlack"; font-size: 260px; line-height: 260px; color: #15120F; white-space: nowrap; }
+    #t-l1 { top: 270px; } #t-l2 { top: 570px; }
+    .ch { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="title" data-width="2560" data-height="1440">
+    <div class="paper"></div>
+    <img id="t-photo" src="assets/img/photo_sue.jpg" alt="">
+    <div id="t-l1" class="tline"><span id="tc0" class="ch">小</span><span id="tc1" class="ch">费</span><span id="tc2" class="ch">为</span><span id="tc3" class="ch">什</span><span id="tc4" class="ch">么</span></div>
+    <div id="t-l2" class="tline"><span id="tc5" class="ch">越</span><span id="tc6" class="ch">给</span><span id="tc7" class="ch">越</span><span id="tc8" class="ch">多</span></div>
+  </div>
+  <script>
+    (function () {
+      const Q = (name, dur) => { const e = gsap.parseEase(name); const n = Math.max(1, Math.round(dur * 12));
+        return p => e(Math.min(1, Math.floor(p * n + 1e-6) / n)); };
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#tc0", { opacity: 1 }, 0.248);
+      tl.set("#tc1", { opacity: 1 }, 0.3313);
+      tl.set("#tc2", { opacity: 1 }, 0.4147);
+      tl.set("#tc3", { opacity: 1 }, 0.498);
+      tl.set("#tc4", { opacity: 1 }, 0.5813);
+      tl.set("#tc5", { opacity: 1 }, 0.6647);
+      tl.set("#tc6", { opacity: 1 }, 0.748);
+      tl.set("#tc7", { opacity: 1 }, 0.8313);
+      tl.set("#tc8", { opacity: 1 }, 0.9147);
+      window.__timelines["title"] = tl;
+    })();
+  </script>
+</template>

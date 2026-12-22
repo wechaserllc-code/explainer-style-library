@@ -1,0 +1,380 @@
+<template>
+  <style>
+    /* 本机草稿字体（说明书第 4 节：兰亭黑、苹方只用在本机草稿；数字用 HyperFrames 自带的 Oswald） */
+    @font-face {
+      font-family: "HeiHeavy";
+      src: local("Lantinghei SC Heavy"), local("FZLTTHK--GBK1-0");
+      font-weight: 800;
+    }
+    @font-face {
+      font-family: "HeiSemi";
+      src: local("PingFang SC Semibold"), local("PingFangSC-Semibold");
+      font-weight: 600;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0d0c10;
+    }
+    .shot {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .bg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2560px;
+      height: 1440px;
+      object-fit: cover;
+    }
+    /* —— 主持人占位：中性剪影，脸高 26.5%H、脸中心 x 50%、头顶 7%H —— */
+    .sil {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2560px;
+      height: 1440px;
+    }
+    .sil-tag {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 862px;
+      text-align: center;
+    }
+    .sil-tag b {
+      display: inline-block;
+      font-family: "HeiSemi", sans-serif;
+      font-size: 64px;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 22px 46px;
+      border: 3px dashed rgba(214, 198, 110, 0.7);
+      border-radius: 14px;
+    }
+    .sil-tag i {
+      display: block;
+      margin-top: 18px;
+      font-style: normal;
+      font-family: "HeiSemi", sans-serif;
+      font-size: 30px;
+      color: rgba(255, 255, 255, 0.55);
+    }
+    /* —— AI 标识：第 0 帧起 2.5 秒，字高 ≥ 短边 5%（72 px） —— */
+    #h-ai {
+      position: absolute;
+      left: 69px;
+      top: 58px;
+      z-index: 20;
+    }
+    #h-ai span {
+      display: inline-block;
+      font-family: "HeiHeavy", sans-serif;
+      font-size: 80px;
+      line-height: 1;
+      color: #ffffff;
+      padding: 14px 26px 16px;
+      background: rgba(13, 12, 16, 0.62);
+      border-radius: 12px;
+    }
+    /* —— 关键词立体字：字高 10.4%H，y 78–89%H，水平居中，银色挤出 —— */
+    #h-kw {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1123px;
+      height: 158px;
+      text-align: center;
+      opacity: 0;
+    }
+    #h-kw span {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 178px;
+      line-height: 158px;
+      letter-spacing: 0.08em;
+      background: linear-gradient(180deg, #ffffff 0%, #dde0e5 38%, #8b9099 52%, #eef0f3 74%, #b3b8c0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 0 #6b7078) drop-shadow(0 3px 0 #555a61) drop-shadow(0 3px 0 #43474d)
+        drop-shadow(0 12px 16px rgba(0, 0, 0, 0.65));
+    }
+    /* —— 大数字卡：深色底全屏，数字字高 18–22%H，下面一行换算字高 4%H —— */
+    .n1-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 300px;
+      text-align: center;
+    }
+    .n1-label {
+      font-family: "HeiSemi", sans-serif;
+      font-size: 64px;
+      line-height: 1;
+      color: #d6c66e;
+      letter-spacing: 0.06em;
+    }
+    .n1-num {
+      margin-top: 24px;
+      height: 340px;
+      line-height: 340px;
+      white-space: nowrap;
+      color: #ffffff;
+      text-shadow: 0 0 36px rgba(214, 198, 110, 0.45);
+    }
+    .n1-cur {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 220px;
+      color: #d6c66e;
+      vertical-align: top;
+      margin-right: 18px;
+    }
+    #h-n1-val {
+      display: inline-block;
+      min-width: 2ch;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 340px;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, #f4e9b0 0%, #d6c66e 45%, #9b7748 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .n1-unit {
+      font-family: "HeiHeavy", sans-serif;
+      font-size: 150px;
+      margin-left: 22px;
+    }
+    #h-n1-conv {
+      margin-top: 40px;
+      font-family: "HeiSemi", sans-serif;
+      font-size: 64px;
+      line-height: 1;
+      color: #e8e2d6;
+      opacity: 0;
+    }
+    #h-n1-conv b {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      color: #d6c66e;
+    }
+    /* —— 换算白卡（不出镜变体的“全屏白卡”）：宽 72%W、高 82%H、y 7–89%H —— */
+    .wcard {
+      position: absolute;
+      left: 358px;
+      top: 101px;
+      width: 1844px;
+      height: 1181px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.18);
+    }
+    .plate {
+      position: absolute;
+      left: 1997px;
+      top: 58px;
+      width: 512px;
+      height: 187px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #4895a7, #6f3cc4);
+      border: 3px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 24px rgba(111, 60, 196, 0.55);
+      text-align: center;
+      padding-top: 30px;
+      color: #ffffff;
+    }
+    .plate b {
+      display: block;
+      font-family: "HeiHeavy", sans-serif;
+      font-size: 72px;
+      line-height: 1;
+      font-weight: 800;
+    }
+    .plate i {
+      display: block;
+      margin-top: 16px;
+      font-style: normal;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+      font-size: 26px;
+      letter-spacing: 0.04em;
+      opacity: 0.92;
+    }
+    .row-lab {
+      position: absolute;
+      left: 90px;
+      width: 420px;
+      font-family: "HeiSemi", sans-serif;
+      font-size: 56px;
+      line-height: 1;
+      color: #292228;
+    }
+    .row-lab em {
+      display: block;
+      margin-top: 18px;
+      font-style: normal;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 96px;
+      color: #292228;
+    }
+    .row-lab em small {
+      font-family: "HeiSemi", sans-serif;
+      font-size: 44px;
+      margin-left: 10px;
+      color: #605852;
+    }
+    .bar {
+      position: absolute;
+      left: 560px;
+      height: 150px;
+      border-radius: 6px;
+    }
+    #h-n2-bar-ni {
+      top: 250px;
+      width: 1100px;
+      background: #9c9c9c;
+    }
+    #h-n2-bar-fee {
+      top: 560px;
+      width: 723px;
+      background: #3fc588;
+    }
+    #h-n2-rest {
+      position: absolute;
+      left: 1283px;
+      top: 560px;
+      width: 377px;
+      height: 150px;
+      border: 4px dashed #9c9c9c;
+      border-left: none;
+      border-radius: 0 6px 6px 0;
+      opacity: 0;
+    }
+    #h-n2-ratio {
+      position: absolute;
+      left: 1040px;
+      top: 760px;
+      width: 486px;
+      text-align: center;
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 190px;
+      line-height: 1;
+      color: #1f9a62;
+      opacity: 0;
+    }
+    .src {
+      position: absolute;
+      right: 60px;
+      top: 1040px;
+      font-family: "HeiSemi", sans-serif;
+      font-size: 26px;
+      color: #605852;
+    }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="2560" data-height="1440">
+    <!-- P1 主持人占位 0–2.0 -->
+    <div id="h-p1" class="clip shot" data-start="0" data-duration="2" data-track-index="1">
+      <img class="bg" src="assets/tex/set.png" alt="" />
+      <svg class="sil" viewBox="0 0 2560 1440" aria-hidden="true">
+        <path d="M1118 600 C1060 640 980 660 880 690 C700 740 610 820 590 1000 L560 1440 L2000 1440 L1970 1000 C1950 820 1860 740 1680 690 C1580 660 1500 640 1442 600 Z" fill="#4d4549" />
+        <rect x="1205" y="500" width="150" height="150" rx="40" fill="#5a5256" />
+        <ellipse cx="1280" cy="330" rx="165" ry="229" fill="#6e666a" />
+        <rect x="1135" y="140" width="290" height="382" fill="none" stroke="#d6c66e" stroke-opacity="0.6" stroke-width="3" stroke-dasharray="14 10" />
+      </svg>
+      <div class="sil-tag"><b>本人出镜位</b><i>中近景 · 脸高 26.5%H · 头顶 7%H</i></div>
+      <div id="h-kw"><span>COSTCO</span></div>
+    </div>
+
+    <!-- B1–B4 空镜（Wikimedia Commons，许可见 credits.md） -->
+    <div id="h-b1" class="clip shot" data-start="2" data-duration="1.2" data-track-index="1">
+      <img id="h-b1-img" class="bg" src="assets/broll/b1_exterior.jpg" alt="" />
+    </div>
+    <div id="h-b2" class="clip shot" data-start="3.2" data-duration="1.2" data-track-index="1">
+      <img id="h-b2-img" class="bg" src="assets/broll/b2_pallets.jpg" alt="" />
+    </div>
+    <div id="h-b3" class="clip shot" data-start="4.4" data-duration="1.1" data-track-index="1">
+      <img id="h-b3-img" class="bg" src="assets/broll/b3_checkout.jpg" alt="" />
+    </div>
+    <div id="h-b4" class="clip shot" data-start="5.5" data-duration="1" data-track-index="1">
+      <img id="h-b4-img" class="bg" src="assets/broll/b4_aisles.jpg" alt="" />
+    </div>
+
+    <!-- N1 大数字卡 6.5–8.3 -->
+    <div id="h-n1" class="clip shot" data-start="6.5" data-duration="1.8" data-track-index="1">
+      <img class="bg" src="assets/tex/stage.png" alt="" />
+      <div class="n1-wrap">
+        <div class="n1-label">COSTCO 2025 财年 · 会员费</div>
+        <div class="n1-num"><span class="n1-cur">$</span><span id="h-n1-val">0</span><span class="n1-unit">亿</span></div>
+        <div id="h-n1-conv">只占总收入的 <b>1.9%</b></div>
+      </div>
+    </div>
+
+    <!-- N2 换算白卡 8.3–10.6 -->
+    <div id="h-n2" class="clip shot" data-start="8.3" data-duration="2.3" data-track-index="1">
+      <img class="bg" src="assets/tex/stage.png" alt="" />
+      <div class="wcard">
+        <div class="row-lab" style="top: 236px">全年净利润<em>81.0<small>亿美元</small></em></div>
+        <div id="h-n2-bar-ni" class="bar"></div>
+        <div class="row-lab" style="top: 546px">会员费<em>53.2<small>亿美元</small></em></div>
+        <div id="h-n2-bar-fee" class="bar"></div>
+        <div id="h-n2-rest"></div>
+        <div id="h-n2-ratio">≈ 2/3</div>
+        <div class="src">来源：Costco 2025 财年业绩公告</div>
+      </div>
+      <div class="plate"><b>会员费占几成</b><i>Membership Fees vs Net Income</i></div>
+    </div>
+
+    <!-- P2 主持人占位 10.6–12.75 -->
+    <div id="h-p2" class="clip shot" data-start="10.6" data-duration="2.15" data-track-index="1">
+      <img class="bg" src="assets/tex/set.png" alt="" />
+      <svg class="sil" viewBox="0 0 2560 1440" aria-hidden="true">
+        <path d="M1118 600 C1060 640 980 660 880 690 C700 740 610 820 590 1000 L560 1440 L2000 1440 L1970 1000 C1950 820 1860 740 1680 690 C1580 660 1500 640 1442 600 Z" fill="#4d4549" />
+        <rect x="1205" y="500" width="150" height="150" rx="40" fill="#5a5256" />
+        <ellipse cx="1280" cy="330" rx="165" ry="229" fill="#6e666a" />
+        <rect x="1135" y="140" width="290" height="382" fill="none" stroke="#d6c66e" stroke-opacity="0.6" stroke-width="3" stroke-dasharray="14 10" />
+      </svg>
+      <div class="sil-tag"><b>本人出镜位</b><i>中近景 · 脸高 26.5%H · 头顶 7%H</i></div>
+    </div>
+
+    <!-- AI 标识 0–2.5 -->
+    <div id="h-ai" class="clip" data-start="0" data-duration="2.5" data-track-index="2"><span>AI 生成配音</span></div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // 关键词立体字：0.8→1 倍，0.2 秒带回弹；说完题目就收
+      tl.fromTo("#h-kw", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 0.15);
+      tl.set("#h-kw", { opacity: 0 }, 1.15);
+
+      // 空镜：照片缓慢推近 3%
+      [["#h-b1-img", 2, 1.2], ["#h-b2-img", 3.2, 1.2], ["#h-b3-img", 4.4, 1.1], ["#h-b4-img", 5.5, 1]].forEach(([sel, t, d]) => {
+        tl.fromTo(sel, { scale: 1 }, { scale: 1.03, duration: d, ease: "none" }, t);
+      });
+
+      // 大数字：0 → 53，1.2 秒滚动后停住
+      const n1 = document.querySelector("#h-n1-val");
+      const st = { v: 0 };
+      tl.fromTo(st, { v: 0 }, { v: 53, duration: 1.2, ease: "power1.out", onUpdate: () => (n1.textContent = Math.round(st.v)) }, 6.6);
+      tl.fromTo("#h-n1-conv", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 6.9);
+
+      // 换算白卡：两根条先后长出来，最后弹出 ≈ 2/3
+      tl.fromTo("#h-n2-bar-ni", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 8.4);
+      tl.fromTo("#h-n2-bar-fee", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 8.6);
+      tl.fromTo("#h-n2-rest", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 9.1);
+      tl.fromTo("#h-n2-ratio", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 9.75);
+
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

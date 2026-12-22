@@ -1,0 +1,221 @@
+<template>
+  <!-- S2 跷跷板（米黄 ③）：左边一堆蚂蚁和主角，右边企鹅和大象；数值标签 1200 万吨 -->
+  <style>
+    
+    @font-face { font-family: "YuantiB"; src: url("assets/fonts/YuantiSC-Bold-sub.ttf"); font-weight: 700; }
+    @font-face { font-family: "RoundB"; src: url("assets/fonts/ArialRoundedMTBold.ttf"); font-weight: 700; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    
+    #s2-cw { position: absolute; inset: 0; clip-path: url(#s2-wclip); }
+    #s2-bg { position: absolute; inset: 0; background: #fbfeb9; }
+    #s2-floor { position: absolute; left: 980px; top: 1066px; width: 600px; height: 60px; border-radius: 50%; background: #efe99c; }
+    #s2-pivot { position: absolute; left: 1280px; top: 880px; width: 0; height: 0; }
+    #s2-fulcrum { position: absolute; left: -150px; top: -10px; }
+    #s2-plank { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    #s2-board { position: absolute; left: -760px; top: -32px; }
+    #s2-pile { position: absolute; left: -770px; top: -323px; width: 600px; height: 300px; }
+    #s2-hero { position: absolute; left: -620px; top: -523px; width: 300px; }
+    #s2-peng { position: absolute; left: 190px; top: -287px; width: 220px; }
+    #s2-ele { position: absolute; left: 380px; top: -309px; width: 380px; }
+    #s2-labwrap { position: absolute; left: 600px; top: 1015px; }
+    #s2-name { position: absolute; left: 1380px; top: 940px; width: 840px; text-align: center;
+      font-family: "YuantiB", sans-serif; font-size: 50px; color: #c4762f; }
+    #s2-title { position: absolute; left: 0; top: 100px; width: 2560px; height: 104px; display: flex; justify-content: center; }
+    #s2-title-bar { height: 104px; padding: 0 46px; border-radius: 6px; background: #eb2853; box-shadow: inset 0 -4px 0 #b81d40;
+      display: flex; align-items: center; font-family: "YuantiB", sans-serif; font-size: 48px; color: #fff; letter-spacing: 2px; }
+    .s2-walker { position: absolute; left: 0; top: -76px; width: 70px; height: 44px; }
+    
+    .hex { position: absolute; }
+    .hex-bg { position: absolute; left: 0; top: 0; }
+    .hex-txt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 2px;
+      font-family: "RoundB", sans-serif; color: #fff; font-variant-numeric: tabular-nums; }
+    .odo { display: inline-block; overflow: hidden; vertical-align: middle; }
+    .odo .strip { display: flex; flex-direction: column; }
+    .odo .strip span { display: block; text-align: center; }
+    .odo-ch { display: inline-block; }
+    .hex-suf { font-family: "YuantiB", sans-serif; margin-left: 10px; position: relative; top: 4px; }
+
+
+  </style>
+  <div id="root" data-composition-id="s2" data-width="2560" data-height="1440">
+    <svg width="0" height="0" style="position:absolute"><defs><clipPath id="s2-wclip" clipPathUnits="userSpaceOnUse"><path id="s2-wcp" transform="translate(1350.0 -582.0) rotate(22.00)" d="M-5520.0 314.5 L-1520.0 -0.0 L-1507.3 -1.0 L-1494.7 -2.0 L-1482.0 -3.0 L-1469.3 -3.9 L-1456.7 -4.9 L-1444.0 -5.9 L-1431.3 -6.8 L-1418.7 -7.7 L-1406.0 -8.7 L-1393.3 -9.6 L-1380.7 -10.5 L-1368.0 -11.4 L-1355.3 -12.3 L-1342.7 -13.2 L-1330.0 -14.1 L-1317.3 -14.9 L-1304.7 -15.8 L-1292.0 -16.7 L-1279.3 -17.5 L-1266.7 -18.3 L-1254.0 -19.2 L-1241.3 -20.0 L-1228.7 -20.8 L-1216.0 -21.6 L-1203.3 -22.4 L-1190.7 -23.2 L-1178.0 -24.0 L-1165.3 -24.7 L-1152.7 -25.5 L-1140.0 -26.2 L-1127.3 -27.0 L-1114.7 -27.7 L-1102.0 -28.5 L-1089.3 -29.2 L-1076.7 -29.9 L-1064.0 -30.6 L-1051.3 -31.3 L-1038.7 -32.0 L-1026.0 -32.7 L-1013.3 -33.3 L-1000.7 -34.0 L-988.0 -34.6 L-975.3 -35.3 L-962.7 -35.9 L-950.0 -36.6 L-937.3 -37.2 L-924.7 -37.8 L-912.0 -38.4 L-899.3 -39.0 L-886.7 -39.6 L-874.0 -40.2 L-861.3 -40.7 L-848.7 -41.3 L-836.0 -41.9 L-823.3 -42.4 L-810.7 -42.9 L-798.0 -43.5 L-785.3 -44.0 L-772.7 -44.5 L-760.0 -45.0 L-747.3 -45.5 L-734.7 -46.0 L-722.0 -46.5 L-709.3 -46.9 L-696.7 -47.4 L-684.0 -47.9 L-671.3 -48.3 L-658.7 -48.7 L-646.0 -49.2 L-633.3 -49.6 L-620.7 -50.0 L-608.0 -50.4 L-595.3 -50.8 L-582.7 -51.2 L-570.0 -51.6 L-557.3 -51.9 L-544.7 -52.3 L-532.0 -52.7 L-519.3 -53.0 L-506.7 -53.3 L-494.0 -53.7 L-481.3 -54.0 L-468.7 -54.3 L-456.0 -54.6 L-443.3 -54.9 L-430.7 -55.2 L-418.0 -55.5 L-405.3 -55.7 L-392.7 -56.0 L-380.0 -56.2 L-367.3 -56.5 L-354.7 -56.7 L-342.0 -57.0 L-329.3 -57.2 L-316.7 -57.4 L-304.0 -57.6 L-291.3 -57.8 L-278.7 -58.0 L-266.0 -58.2 L-253.3 -58.3 L-240.7 -58.5 L-228.0 -58.7 L-215.3 -58.8 L-202.7 -58.9 L-190.0 -59.1 L-177.3 -59.2 L-164.7 -59.3 L-152.0 -59.4 L-139.3 -59.5 L-126.7 -59.6 L-114.0 -59.7 L-101.3 -59.7 L-88.7 -59.8 L-76.0 -59.9 L-63.3 -59.9 L-50.7 -59.9 L-38.0 -60.0 L-25.3 -60.0 L-12.7 -60.0 L0.0 -60.0 L12.7 -60.0 L25.3 -60.0 L38.0 -60.0 L50.7 -59.9 L63.3 -59.9 L76.0 -59.9 L88.7 -59.8 L101.3 -59.7 L114.0 -59.7 L126.7 -59.6 L139.3 -59.5 L152.0 -59.4 L164.7 -59.3 L177.3 -59.2 L190.0 -59.1 L202.7 -58.9 L215.3 -58.8 L228.0 -58.7 L240.7 -58.5 L253.3 -58.3 L266.0 -58.2 L278.7 -58.0 L291.3 -57.8 L304.0 -57.6 L316.7 -57.4 L329.3 -57.2 L342.0 -57.0 L354.7 -56.7 L367.3 -56.5 L380.0 -56.2 L392.7 -56.0 L405.3 -55.7 L418.0 -55.5 L430.7 -55.2 L443.3 -54.9 L456.0 -54.6 L468.7 -54.3 L481.3 -54.0 L494.0 -53.7 L506.7 -53.3 L519.3 -53.0 L532.0 -52.7 L544.7 -52.3 L557.3 -51.9 L570.0 -51.6 L582.7 -51.2 L595.3 -50.8 L608.0 -50.4 L620.7 -50.0 L633.3 -49.6 L646.0 -49.2 L658.7 -48.7 L671.3 -48.3 L684.0 -47.9 L696.7 -47.4 L709.3 -46.9 L722.0 -46.5 L734.7 -46.0 L747.3 -45.5 L760.0 -45.0 L772.7 -44.5 L785.3 -44.0 L798.0 -43.5 L810.7 -42.9 L823.3 -42.4 L836.0 -41.9 L848.7 -41.3 L861.3 -40.7 L874.0 -40.2 L886.7 -39.6 L899.3 -39.0 L912.0 -38.4 L924.7 -37.8 L937.3 -37.2 L950.0 -36.6 L962.7 -35.9 L975.3 -35.3 L988.0 -34.6 L1000.7 -34.0 L1013.3 -33.3 L1026.0 -32.7 L1038.7 -32.0 L1051.3 -31.3 L1064.0 -30.6 L1076.7 -29.9 L1089.3 -29.2 L1102.0 -28.5 L1114.7 -27.7 L1127.3 -27.0 L1140.0 -26.2 L1152.7 -25.5 L1165.3 -24.7 L1178.0 -24.0 L1190.7 -23.2 L1203.3 -22.4 L1216.0 -21.6 L1228.7 -20.8 L1241.3 -20.0 L1254.0 -19.2 L1266.7 -18.3 L1279.3 -17.5 L1292.0 -16.7 L1304.7 -15.8 L1317.3 -14.9 L1330.0 -14.1 L1342.7 -13.2 L1355.3 -12.3 L1368.0 -11.4 L1380.7 -10.5 L1393.3 -9.6 L1406.0 -8.7 L1418.7 -7.7 L1431.3 -6.8 L1444.0 -5.9 L1456.7 -4.9 L1469.3 -3.9 L1482.0 -3.0 L1494.7 -2.0 L1507.3 -1.0 L1520.0 -0.0 L5520.0 314.5 L5520.0 8314.5 L-5520.0 8314.5 Z"/></clipPath></defs></svg>
+    <div id="s2-cw">
+    <div id="s2-bg"></div>
+    <div id="s2-floor"></div>
+    <div id="s2-pivot">
+      <svg id="s2-fulcrum" width="300" height="200" viewBox="0 0 300 200" style="overflow:visible">
+      <path d="M150 10 L285 190 L15 190 Z" fill="#7d3bd6" stroke="#7d3bd6" stroke-width="26" stroke-linejoin="round"/>
+      <path d="M150 10 L285 190 L150 190 Z" fill="#5b22b0" stroke="#5b22b0" stroke-width="26" stroke-linejoin="round"/>
+      <path d="M150 12 L22 184" stroke="#9a62ea" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="150" cy="12" r="26" fill="#f7e182"/><circle cx="146" cy="8" r="14" fill="#fbf0b0"/></svg>
+      <div id="s2-plank">
+        <svg id="s2-board" width="1520" height="64" viewBox="0 0 1520 64" style="overflow:visible">
+      <rect x="0" y="0" width="1520" height="64" rx="32" fill="#4c1a99"/>
+      <rect x="0" y="0" width="1520" height="52" rx="26" fill="#6b2acc"/>
+      <rect x="24" y="6" width="1472" height="12" rx="6" fill="#8d55e8"/></svg>
+        <img id="s2-pile" src="assets/img/pile.png" alt="" />
+        <div id="s2-hero"><svg viewBox="0 0 360 280" width="300" height="233" style="overflow:visible">
+  <ellipse cx="185" cy="264" rx="150" ry="15" fill="rgba(40,10,40,0.22)"/>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M178 190 Q140 214 112 262" stroke="#5e1f1a" stroke-width="11"/>
+    <path d="M200 194 Q196 228 186 262" stroke="#5e1f1a" stroke-width="11"/>
+    <path d="M220 190 Q252 220 262 262" stroke="#5e1f1a" stroke-width="11"/>
+    <path d="M186 192 Q160 226 146 262" stroke="#7a2b22" stroke-width="12"/>
+    <path d="M210 194 Q222 230 226 262" stroke="#7a2b22" stroke-width="12"/>
+    <path d="M228 188 Q270 210 296 258" stroke="#7a2b22" stroke-width="12"/>
+  </g>
+  <clipPath id="s2h-gc"><ellipse cx="108" cy="172" rx="94" ry="80"/></clipPath><g clip-path="url(#s2h-gc)"><ellipse cx="108" cy="172" rx="94" ry="80" fill="#7a2b22"/><ellipse cx="98.6" cy="162.4" rx="86.5" ry="70.4" fill="#a6402e"/><ellipse cx="72.3" cy="136.0" rx="47.0" ry="33.6" fill="#c75a3f"/></g>
+  <clipPath id="s2h-tc"><ellipse cx="206" cy="170" rx="44" ry="37"/></clipPath><g clip-path="url(#s2h-tc)"><ellipse cx="206" cy="170" rx="44" ry="37" fill="#7a2b22"/><ellipse cx="201.6" cy="165.6" rx="40.5" ry="32.6" fill="#a6402e"/><ellipse cx="189.3" cy="153.3" rx="22.0" ry="15.5" fill="#c75a3f"/></g>
+  <g id="s2h-head">
+    <g id="s2h-ant1" stroke="#a6402e" stroke-width="10" stroke-linecap="round" fill="none">
+      <path d="M252 62 Q236 20 204 16"/><circle cx="204" cy="16" r="9" fill="#a6402e" stroke="none"/></g>
+    <g id="s2h-ant2" stroke="#a6402e" stroke-width="10" stroke-linecap="round" fill="none">
+      <path d="M290 56 Q304 14 334 10"/><circle cx="334" cy="10" r="9" fill="#a6402e" stroke="none"/></g>
+    <clipPath id="s2h-hc"><ellipse cx="274" cy="120" rx="72" ry="70"/></clipPath><g clip-path="url(#s2h-hc)"><ellipse cx="274" cy="120" rx="72" ry="70" fill="#7a2b22"/><ellipse cx="266.8" cy="111.6" rx="66.2" ry="61.6" fill="#a6402e"/><ellipse cx="246.6" cy="88.5" rx="36.0" ry="29.4" fill="#c75a3f"/></g>
+    <path d="M214 98 A72 70 0 0 1 262 51" stroke="#e98a63" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g id="s2h-eyes">
+      <ellipse cx="262" cy="112" rx="9" ry="12" fill="#2a0f14"/><circle cx="265" cy="107" r="3" fill="#fff"/>
+      <ellipse cx="300" cy="108" rx="9" ry="12" fill="#2a0f14"/><circle cx="303" cy="103" r="3" fill="#fff"/>
+    </g>
+  </g>
+</svg></div>
+        <div id="s2-peng"><svg viewBox="0 0 190 230" width="220" height="266" style="overflow:visible">
+  <ellipse cx="95" cy="222" rx="80" ry="10" fill="rgba(60,40,10,0.2)"/>
+  <ellipse cx="66" cy="216" rx="22" ry="10" fill="#e0782f"/><ellipse cx="124" cy="216" rx="22" ry="10" fill="#e0782f"/>
+  <ellipse cx="95" cy="120" rx="78" ry="98" fill="#1d2140"/>
+  <ellipse cx="88" cy="112" rx="72" ry="92" fill="#2d3259"/>
+  <ellipse cx="66" cy="74" rx="34" ry="40" fill="#3f4680"/>
+  <ellipse cx="22" cy="136" rx="16" ry="44" fill="#1d2140" transform="rotate(14 22 136)"/>
+  <ellipse cx="168" cy="136" rx="16" ry="44" fill="#1d2140" transform="rotate(-14 168 136)"/>
+  <ellipse cx="100" cy="146" rx="50" ry="64" fill="#e9ecf5"/><ellipse cx="94" cy="140" rx="40" ry="54" fill="#ffffff"/>
+  <g id="peng-eyes"><circle cx="76" cy="70" r="8" fill="#ffffff"/><circle cx="118" cy="70" r="8" fill="#ffffff"/>
+  <circle cx="78" cy="71" r="4" fill="#111"/><circle cx="120" cy="71" r="4" fill="#111"/></g>
+  <path d="M86 84 L110 84 L98 100 Z" fill="#f59a3c" stroke="#f59a3c" stroke-width="6" stroke-linejoin="round"/>
+</svg></div>
+        <div id="s2-ele"><svg viewBox="0 0 330 250" width="380" height="288" style="overflow:visible">
+  <ellipse cx="165" cy="242" rx="150" ry="11" fill="rgba(60,40,10,0.2)"/>
+  <g fill="#6a73ad"><rect x="62" y="160" width="40" height="80" rx="18"/><rect x="190" y="160" width="40" height="80" rx="18"/></g>
+  <ellipse cx="150" cy="140" rx="112" ry="80" fill="#6a73ad"/>
+  <ellipse cx="142" cy="132" rx="104" ry="74" fill="#8b94cf"/>
+  <ellipse cx="110" cy="104" rx="52" ry="32" fill="#aab2e4"/>
+  <g fill="#8b94cf"><rect x="92" y="168" width="40" height="72" rx="18"/><rect x="220" y="168" width="40" height="72" rx="18"/></g>
+  <path d="M42 120 Q20 130 24 150" stroke="#6a73ad" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M286 120 Q318 150 306 200 Q302 214 292 206" stroke="#6a73ad" stroke-width="30" stroke-linecap="round" fill="none"/>
+  <path d="M284 118 Q314 148 302 196" stroke="#8b94cf" stroke-width="24" stroke-linecap="round" fill="none"/>
+  <circle cx="258" cy="96" r="62" fill="#6a73ad"/><circle cx="252" cy="90" r="58" fill="#8b94cf"/><circle cx="236" cy="70" r="26" fill="#aab2e4"/>
+  <ellipse cx="212" cy="104" rx="40" ry="52" fill="#6a73ad"/><ellipse cx="208" cy="100" rx="32" ry="44" fill="#b7a3df"/>
+  <g id="ele-eye"><circle cx="276" cy="80" r="8" fill="#1f2240"/><circle cx="278" cy="77" r="2.6" fill="#fff"/></g>
+</svg></div>
+        <svg class="s2-walker" id="s2-w1" viewBox="0 0 54 34" style="overflow:visible"><g id="s2-w1-f"><g><g stroke="#5e1f1a" stroke-width="3" stroke-linecap="round" fill="none">
+<path d="M20 18 L12 31"/><path d="M26 18 L26 32"/><path d="M31 18 L40 31"/><path d="M42 12 Q48 2 54 2"/></g>
+<ellipse cx="13" cy="17" rx="12" ry="9" fill="#7a2b22"/><ellipse cx="11.5" cy="15.5" rx="10.5" ry="7.8" fill="#a6402e"/><ellipse cx="9" cy="13" rx="5" ry="3.6" fill="#c75a3f"/>
+<ellipse cx="27" cy="17" rx="6" ry="5" fill="#7a2b22"/><ellipse cx="26.4" cy="16.4" rx="5" ry="4.2" fill="#a6402e"/>
+<circle cx="40" cy="15" r="8" fill="#7a2b22"/><circle cx="39" cy="14" r="7" fill="#a6402e"/><circle cx="37.4" cy="12" r="3.2" fill="#c75a3f"/></g></g></svg>
+        <svg class="s2-walker" id="s2-w2" viewBox="0 0 54 34" style="overflow:visible"><g id="s2-w2-f"><g><g stroke="#5e1f1a" stroke-width="3" stroke-linecap="round" fill="none">
+<path d="M20 18 L12 31"/><path d="M26 18 L26 32"/><path d="M31 18 L40 31"/><path d="M42 12 Q48 2 54 2"/></g>
+<ellipse cx="13" cy="17" rx="12" ry="9" fill="#7a2b22"/><ellipse cx="11.5" cy="15.5" rx="10.5" ry="7.8" fill="#a6402e"/><ellipse cx="9" cy="13" rx="5" ry="3.6" fill="#c75a3f"/>
+<ellipse cx="27" cy="17" rx="6" ry="5" fill="#7a2b22"/><ellipse cx="26.4" cy="16.4" rx="5" ry="4.2" fill="#a6402e"/>
+<circle cx="40" cy="15" r="8" fill="#7a2b22"/><circle cx="39" cy="14" r="7" fill="#a6402e"/><circle cx="37.4" cy="12" r="3.2" fill="#c75a3f"/></g></g></svg>
+      </div>
+    </div>
+    <div id="s2-labwrap"><div id="s2-lab" class="hex" style="width:430px;height:138px">
+  <svg class="hex-bg" width="430" height="138" viewBox="0 0 430 138" style="overflow:visible">
+    <polygon points="44,0 386,0 430,69 386,138 44,138 0,69" fill="#da1bab" stroke="#da1bab" stroke-width="18" stroke-linejoin="round"/>
+    <polygon points="44,0 386,0 430,69 386,138 44,138 0,69" transform="translate(0 132) scale(1 0.045)" fill="#a80f84"/>
+  </svg>
+  <div class="hex-txt" style="font-size:90px;line-height:99px"><span class="odo" data-layout-allow-overflow style="height:99px"><span class="strip" id="s2-lab-d0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo" data-layout-allow-overflow style="height:99px"><span class="strip" id="s2-lab-d1"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo" data-layout-allow-overflow style="height:99px"><span class="strip" id="s2-lab-d2"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo" data-layout-allow-overflow style="height:99px"><span class="strip" id="s2-lab-d3"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="hex-suf" style="font-size:52px">万吨</span></div>
+</div></div>
+    <div id="s2-name">野生鸟类 + 哺乳动物</div>
+    <div id="s2-title"><div id="s2-title-bar">谁更重？</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+// 数据场景镜头锁死（说明书第 5 节）；动作跟着解说里的词走
+tl.fromTo("#s2-title-bar", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1.11, duration: 0.23, ease: "power1.out" }, 1.000);
+tl.to("#s2-title-bar", { scale: 1, duration: 0.3, ease: "sine.inOut" }, 1.230);
+gsap.set("#s2-w1", { x: -150 });
+gsap.set("#s2-w1-f", { scaleX: 1, y: 0, transformOrigin: "27px 17px" });
+tl.to("#s2-w1", { x: 130, duration: 2.435, ease: "none" }, 0.000);
+tl.to("#s2-w1-f", { y: -3, duration: 0.11, ease: "sine.inOut", yoyo: true, repeat: 21 }, 0.000);
+tl.set("#s2-w1-f", { scaleX: -1 }, 3.235);
+tl.to("#s2-w1", { x: -150, duration: 2.435, ease: "none" }, 4.035);
+tl.to("#s2-w1-f", { y: -3, duration: 0.11, ease: "sine.inOut", yoyo: true, repeat: 21 }, 4.035);
+tl.set("#s2-w1-f", { scaleX: 1 }, 7.270);
+tl.set("#s2-w2", { x: 120 }, 0.900);
+gsap.set("#s2-w2-f", { scaleX: -1, y: 0, transformOrigin: "27px 17px" });
+tl.to("#s2-w2", { x: -140, duration: 2.600, ease: "none" }, 0.900);
+tl.to("#s2-w2-f", { y: -3, duration: 0.11, ease: "sine.inOut", yoyo: true, repeat: 21 }, 0.900);
+tl.set("#s2-w2-f", { scaleX: 1 }, 4.300);
+tl.to("#s2-w2", { x: 120, duration: 2.600, ease: "none" }, 5.100);
+tl.to("#s2-w2-f", { y: -3, duration: 0.11, ease: "sine.inOut", yoyo: true, repeat: 21 }, 5.100);
+tl.set("#s2-w2-f", { scaleX: -1 }, 8.500);
+gsap.set("#s2-plank", { rotation: -8, transformOrigin: "0px 0px" });
+tl.to("#s2-plank", { rotation: -5.4, duration: 0.16, ease: "power2.out" }, 3.630);
+tl.to("#s2-plank", { rotation: -8.3, duration: 0.36, ease: "sine.inOut" }, 3.790);
+tl.to("#s2-plank", { rotation: -8.0, duration: 0.2, ease: "sine.inOut" }, 4.150);
+tl.to("#s2-plank", { rotation: -3.2, duration: 0.18, ease: "power2.out" }, 4.470);
+tl.to("#s2-plank", { rotation: -8.6, duration: 0.42, ease: "sine.inOut" }, 4.650);
+tl.to("#s2-plank", { rotation: -7.4, duration: 0.25, ease: "sine.inOut" }, 5.070);
+tl.to("#s2-plank", { rotation: -9.0, duration: 0.45, ease: "back.out(2)" }, 5.320);
+tl.fromTo("#s2-peng", { y: -900 }, { y: 0, duration: 0.32, ease: "power2.in" }, 3.310);
+tl.fromTo("#s2-peng", { scaleY: 0.82, scaleX: 1.12, transformOrigin: "50% 100%" }, { scaleY: 1.04, scaleX: 0.98, duration: 0.23, ease: "power2.out", immediateRender: false }, 3.630);
+tl.to("#s2-peng", { scaleY: 1, scaleX: 1, duration: 0.23, ease: "sine.inOut" }, 3.860);
+tl.fromTo("#s2-ele", { y: -1000 }, { y: 0, duration: 0.32, ease: "power2.in" }, 4.150);
+tl.fromTo("#s2-ele", { scaleY: 0.82, scaleX: 1.12, transformOrigin: "50% 100%" }, { scaleY: 1.04, scaleX: 0.98, duration: 0.23, ease: "power2.out", immediateRender: false }, 4.470);
+tl.to("#s2-ele", { scaleY: 1, scaleX: 1, duration: 0.23, ease: "sine.inOut" }, 4.700);
+// 数值标签：说到“1200”时横向展开（0.25 秒），数字里程表滚动（每档 0.15 秒）
+tl.fromTo("#s2-lab", { scaleX: 0, transformOrigin: "50% 50%" }, { scaleX: 1, duration: 0.25, ease: "power2.out" }, 1.250);
+tl.to("#s2-lab-d0", { y: -99, duration: 0.12, ease: "power2.out" }, 1.500);
+tl.to("#s2-lab-d1", { y: -99, duration: 0.12, ease: "power2.out" }, 1.500);
+tl.to("#s2-lab-d1", { y: -198, duration: 0.12, ease: "power2.out" }, 1.650);
+tl.fromTo("#s2-name", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1.11, duration: 0.23, ease: "power1.out" }, 4.450);
+tl.to("#s2-name", { scale: 1, duration: 0.3, ease: "sine.inOut" }, 4.680);
+// 主角：呼吸、眨眼、触角；“它们赢了”时蹦一下
+gsap.set("#s2-hero", { transformOrigin: "50% 100%" });
+tl.to("#s2-hero", { scaleY: 1.02, scaleX: 0.9920, duration: 1.25, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.000);
+tl.to("#s2h-eyes", { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, ease: "power1.in" }, 1.650);
+tl.to("#s2h-eyes", { scaleY: 1, duration: 0.08, ease: "power1.out" }, 1.720);
+tl.to("#s2h-eyes", { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, ease: "power1.in" }, 4.400);
+tl.to("#s2h-eyes", { scaleY: 1, duration: 0.08, ease: "power1.out" }, 4.470);
+tl.to("#s2h-eyes", { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, ease: "power1.in" }, 6.070);
+tl.to("#s2h-eyes", { scaleY: 1, duration: 0.08, ease: "power1.out" }, 6.140);
+tl.to("#s2h-ant1", { rotation: -10, svgOrigin: "252 62", duration: 0.16, ease: "power2.out" }, 1.350);
+tl.to("#s2h-ant1", { rotation: 0, svgOrigin: "252 62", duration: 0.3, ease: "sine.inOut" }, 1.510);
+tl.to("#s2h-ant1", { rotation: -10, svgOrigin: "252 62", duration: 0.16, ease: "power2.out" }, 2.350);
+tl.to("#s2h-ant1", { rotation: 0, svgOrigin: "252 62", duration: 0.3, ease: "sine.inOut" }, 2.510);
+tl.to("#s2h-ant1", { rotation: -10, svgOrigin: "252 62", duration: 0.16, ease: "power2.out" }, 3.550);
+tl.to("#s2h-ant1", { rotation: 0, svgOrigin: "252 62", duration: 0.3, ease: "sine.inOut" }, 3.710);
+tl.to("#s2h-ant1", { rotation: -10, svgOrigin: "252 62", duration: 0.16, ease: "power2.out" }, 5.050);
+tl.to("#s2h-ant1", { rotation: 0, svgOrigin: "252 62", duration: 0.3, ease: "sine.inOut" }, 5.210);
+tl.to("#s2h-ant1", { rotation: -10, svgOrigin: "252 62", duration: 0.16, ease: "power2.out" }, 6.450);
+tl.to("#s2h-ant1", { rotation: 0, svgOrigin: "252 62", duration: 0.3, ease: "sine.inOut" }, 6.610);
+tl.to("#s2h-ant2", { rotation: 9, svgOrigin: "290 56", duration: 0.16, ease: "power2.out" }, 1.850);
+tl.to("#s2h-ant2", { rotation: 0, svgOrigin: "290 56", duration: 0.3, ease: "sine.inOut" }, 2.010);
+tl.to("#s2h-ant2", { rotation: 9, svgOrigin: "290 56", duration: 0.16, ease: "power2.out" }, 2.950);
+tl.to("#s2h-ant2", { rotation: 0, svgOrigin: "290 56", duration: 0.3, ease: "sine.inOut" }, 3.110);
+tl.to("#s2h-ant2", { rotation: 9, svgOrigin: "290 56", duration: 0.16, ease: "power2.out" }, 4.050);
+tl.to("#s2h-ant2", { rotation: 0, svgOrigin: "290 56", duration: 0.3, ease: "sine.inOut" }, 4.210);
+tl.to("#s2h-ant2", { rotation: 9, svgOrigin: "290 56", duration: 0.16, ease: "power2.out" }, 5.550);
+tl.to("#s2h-ant2", { rotation: 0, svgOrigin: "290 56", duration: 0.3, ease: "sine.inOut" }, 5.710);
+tl.to("#s2-hero", { y: -70, scaleY: 1.08, scaleX: 0.95, transformOrigin: "50% 100%", duration: 0.22, ease: "power2.out" }, 5.970);
+tl.to("#s2-hero", { y: 0, scaleY: 1, scaleX: 1, duration: 0.2, ease: "power2.in" }, 6.190);
+tl.to("#s2-hero", { scaleY: 0.86, scaleX: 1.08, duration: 0.1, ease: "power2.out" }, 6.390);
+tl.to("#s2-hero", { scaleY: 1, scaleX: 1, duration: 0.23, ease: "back.out(2)" }, 6.490);
+// 企鹅、大象：落下后眨眼
+tl.to("#peng-eyes", { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, ease: "power1.in" }, 4.650);
+tl.to("#peng-eyes", { scaleY: 1, duration: 0.08, ease: "power1.out" }, 4.720);
+tl.to("#peng-eyes", { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, ease: "power1.in" }, 6.350);
+tl.to("#peng-eyes", { scaleY: 1, duration: 0.08, ease: "power1.out" }, 6.420);
+tl.to("#ele-eye", { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, ease: "power1.in" }, 5.350);
+tl.to("#ele-eye", { scaleY: 1, duration: 0.08, ease: "power1.out" }, 5.420);
+tl.set("#s2-ele", { transformOrigin: "50% 100%" }, 4.950);
+tl.to("#s2-ele", { scaleY: 1.015, scaleX: 0.9940, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: 1 }, 4.950);
+// 叶子擦除（组件 9）：裁剪线跟着叶子中脉往下扫，旧场景只剩叶子下方那块；和 wipe.html 的叶子是同一串补间
+tl.fromTo("#s2-wcp", { attr: { transform: "translate(1350.0 -582.0) rotate(22.00)" } }, { attr: { transform: "translate(1230.0 2151.9) rotate(27.00)" }, duration: 0.5, ease: "power1.in" }, 6.650);
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>

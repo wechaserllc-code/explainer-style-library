@@ -1,0 +1,34 @@
+<template>
+  <!-- 字幕：思源黑体的本机替身苹方 Semibold 54 px，白字 + 2 px 黑描边 + 柔和黑影（花哨、很暗的底上都看得清）；中心 90%H，单行 ≤16 字。
+       右上标签 37 px（check 的手机可读下限），60% 黑底。由 tools/build.py 生成 -->
+  <style>
+    @font-face { font-family: "PFSemi"; src: url("assets/fonts/PingFangSC-Semibold-sub.ttf"); }
+    @font-face { font-family: "PFMed"; src: url("assets/fonts/PingFangSC-Medium-sub.ttf"); }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .cap { position: absolute; left: 0; width: 2560px; top: 1258px; height: 76px; text-align: center; font-family: "PFSemi"; font-size: 54px; line-height: 76px; letter-spacing: 1px; }
+    .cap span { color: #FFFFFF; -webkit-text-stroke: 4px #000000; paint-order: stroke fill; text-shadow: 0 0 14px rgba(0,0,0,0.85), 0 3px 8px rgba(0,0,0,0.7); }
+    .tag { position: absolute; right: 38px; top: 28px; height: 60px; padding: 0 22px; font-family: "PFMed"; font-size: 37px; line-height: 60px; color: rgba(255,255,255,0.92); background: rgba(0,0,0,0.6); border-radius: 4px; }
+  </style>
+  <div id="root" data-composition-id="caps" data-width="2560" data-height="1440">
+    <div id="tag-ai" class="clip tag" data-start="0" data-duration="3" data-track-index="2">AI 生成画面和配音</div>
+    <div id="tag-demo" class="clip tag" data-start="5.15" data-duration="7.7" data-track-index="2">示意画面</div>
+    <div id="cap-v1-0" class="clip cap" data-start="0.35" data-duration="2.344" data-track-index="1" data-layout-allow-caption-zone><span>这是美国仓储超市的热狗套餐</span></div>
+    <div id="cap-v2-0" class="clip cap" data-start="2.74" data-duration="2.416" data-track-index="1" data-layout-allow-caption-zone><span>1985年 它卖1.5美元</span></div>
+    <div id="cap-v3-0" class="clip cap" data-start="5.2" data-duration="2.095" data-track-index="1" data-layout-allow-caption-zone><span>四十多年后 还是1.5美元</span></div>
+    <div id="cap-v4-0" class="clip cap" data-start="7.6" data-duration="0.598" data-track-index="1" data-layout-allow-caption-zone><span>拆开看</span></div>
+    <div id="cap-v4-1" class="clip cap" data-start="8.198" data-duration="2.988" data-track-index="1" data-layout-allow-caption-zone><span>一根略超四分之一磅的全牛肉热狗</span></div>
+    <div id="cap-v4-2" class="clip cap" data-start="11.186" data-duration="1.744" data-track-index="1" data-layout-allow-caption-zone><span>一杯20盎司汽水</span></div>
+    <div id="cap-v5-0" class="clip cap" data-start="12.98" data-duration="1.397" data-track-index="1" data-layout-allow-caption-zone><span>按官方物价指数</span></div>
+    <div id="cap-v5-1" class="clip cap" data-start="14.377" data-duration="1.197" data-track-index="1" data-layout-allow-caption-zone><span>当年的1.5美元</span></div>
+    <div id="cap-v5-2" class="clip cap" data-start="15.574" data-duration="2.345" data-track-index="1" data-layout-allow-caption-zone><span>放到今天值4.68美元</span></div>
+    <div id="cap-v6-0" class="clip cap" data-start="17.97" data-duration="1.805" data-track-index="1" data-layout-allow-caption-zone><span>可你付的 还是1.5</span></div>
+    <div id="cap-v6-1" class="clip cap" data-start="19.775" data-duration="1.153" data-track-index="1" data-layout-allow-caption-zone><span>它图什么？</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 21.8);
+      window.__timelines["caps"] = tl;
+    })();
+  </script>
+</template>

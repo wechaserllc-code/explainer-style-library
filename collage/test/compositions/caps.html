@@ -1,0 +1,32 @@
+<template>
+  <style>
+    @font-face { font-family: "SongBlack"; src: url("assets/fonts/SongtiSC-Black-sub.ttf"); }
+    @font-face { font-family: "SongBold"; src: url("assets/fonts/SongtiSC-Bold-sub.ttf"); }
+    @font-face { font-family: "PFMed"; src: url("assets/fonts/PingFangSC-Medium-sub.ttf"); }
+    @font-face { font-family: "CharterB"; src: url("assets/fonts/Charter-Bold-sub.ttf"); }
+    @font-face { font-family: "Hand"; src: url("assets/fonts/HannotateSC-Bold-sub.ttf"); }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .cap { position: absolute; left: 0; width: 2560px; top: 1275.6px; height: 84px; text-align: center; font-family: "PFMed"; font-size: 60px; line-height: 84px; letter-spacing: 1px; }
+    .cap.ink span { color: #15120F; }
+    .cap.white span { color: #FFFFFF; -webkit-text-stroke: 4px #0C0D0F; paint-order: stroke fill; }
+    #ai { position: absolute; left: 60px; top: 44px; font-family: "PFMed"; font-size: 37px; line-height: 44px; color: #15120F; opacity: 0.75; }
+  </style>
+  <div id="root" data-composition-id="caps" data-width="2560" data-height="1440">
+    <div id="ai" class="clip" data-start="0" data-duration="3" data-track-index="2"><span>AI 生成配音</span></div>
+    <div id="cap-v1" class="clip cap ink" data-start="2.6" data-duration="2.764" data-track-index="1" data-layout-allow-caption-zone><span>1966年 国会改了最低工资法</span></div>
+    <div id="cap-v2" class="clip cap ink" data-start="5.45" data-duration="2.532" data-track-index="1" data-layout-allow-caption-zone><span>头一回准老板拿小费抵工资</span></div>
+    <div id="cap-v3" class="clip cap ink" data-start="8.2" data-duration="3.456" data-track-index="1" data-layout-allow-caption-zone><span>我们来看原文 最多抵最低工资的一半</span></div>
+    <div id="cap-v4" class="clip cap ink" data-start="11.85" data-duration="3.032" data-track-index="1" data-layout-allow-caption-zone><span>如今联邦最低工资是7.25美元</span></div>
+    <div id="cap-v5" class="clip cap ink" data-start="14.95" data-duration="4.736" data-track-index="1" data-layout-allow-caption-zone><span>小费员工的现金时薪 1991年起就停在2.13美元</span></div>
+    <div id="cap-v6" class="clip cap white" data-start="19.75" data-duration="4.094" data-track-index="1" data-layout-allow-caption-zone><span>可到了加州 得先付足州最低工资 小费不许抵</span></div>
+  </div>
+  <script>
+    (function () {
+      const Q = (name, dur) => { const e = gsap.parseEase(name); const n = Math.max(1, Math.round(dur * 12));
+        return p => e(Math.min(1, Math.floor(p * n + 1e-6) / n)); };
+      const tl = gsap.timeline({ paused: true });
+      
+      window.__timelines["caps"] = tl;
+    })();
+  </script>
+</template>

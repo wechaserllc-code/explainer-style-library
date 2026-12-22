@@ -1,0 +1,28 @@
+<template>
+  <!-- 分层视差：Seedream 出的仓储店小吃区静帧，按 Depth-Anything-V2-Small 深度图拆远、中、近三层，加雾；由 tools/build.py 生成 -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0A0B0D; }
+    .pl { position: absolute; left: 0; top: 0; width: 2560px; height: 1440px; }
+    #fog { position: absolute; left: 0; top: 0; width: 3072px; height: 1440px; }
+  </style>
+  <div id="root" data-composition-id="para" data-width="2560" data-height="1440">
+    <img id="l0" class="pl clip" src="assets/img/par_l0.jpg" data-start="0" data-duration="2.3499999999999996" data-track-index="1" alt="" />
+    <img id="fog" class="clip" src="assets/img/fog.png" data-start="0" data-duration="2.3499999999999996" data-track-index="2" alt="" />
+    <img id="l1" class="pl clip" src="assets/img/par_l1.png" data-start="0" data-duration="2.3499999999999996" data-track-index="3" alt="" />
+    <img id="l2" class="pl clip" src="assets/img/par_l2.png" data-start="0" data-duration="2.3499999999999996" data-track-index="4" alt="" />
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#l0", { scale: 1.0400, x: 0, y: 0, transformOrigin: "42% 55%" }, { scale: 1.0481, x: -6.2, duration: 1.15, ease: "none", immediateRender: true }, 0.0);
+      tl.fromTo("#l1", { scale: 1.0400, x: 0, y: 0, transformOrigin: "42% 55%" }, { scale: 1.0669, x: -20.7, duration: 1.15, ease: "none", immediateRender: true }, 0.0);
+      tl.fromTo("#l2", { scale: 1.0400, x: 0, y: 0, transformOrigin: "42% 55%" }, { scale: 1.0938, x: -41.4, duration: 1.15, ease: "none", immediateRender: true }, 0.0);
+      tl.fromTo("#fog", { x: -256, scale: 1.040, transformOrigin: "42% 55%" }, { x: -203.1, duration: 1.15, ease: "none", immediateRender: true }, 0.0);
+      tl.fromTo("#l0", { scale: 1.4200, x: 0, y: 0, transformOrigin: "20% 60%" }, { scale: 1.4315, x: 5.4, duration: 1.2, ease: "none", immediateRender: false }, 1.1499999999999995);
+      tl.fromTo("#l1", { scale: 1.4200, x: 0, y: 0, transformOrigin: "20% 60%" }, { scale: 1.4583, x: 18.0, duration: 1.2, ease: "none", immediateRender: false }, 1.1499999999999995);
+      tl.fromTo("#l2", { scale: 1.4200, x: 0, y: 0, transformOrigin: "20% 60%" }, { scale: 1.4967, x: 36.0, duration: 1.2, ease: "none", immediateRender: false }, 1.1499999999999995);
+      tl.fromTo("#fog", { x: -120, scale: 1.420, transformOrigin: "20% 60%" }, { x: -64.8, duration: 1.2, ease: "none", immediateRender: false }, 1.1499999999999995);
+      window.__timelines["para"] = tl;
+    })();
+  </script>
+</template>

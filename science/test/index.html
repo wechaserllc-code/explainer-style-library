@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN" data-resolution="landscape-1440p">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=2560, height=1440" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* 动画科普风格试样：地球上有多少只蚂蚁。数字和版式来自 ../STYLE.md，原始依据见 SOURCES.md */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 2560px; height: 1440px; overflow: hidden; background: #fbfeb9; }
+      #root { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.3" data-width="2560" data-height="1440">
+      <div id="s1" data-composition-id="s1" data-composition-src="compositions/s1.html" data-start="0" data-duration="5.45"
+        data-track-index="1" data-track-kind="graphics" data-width="2560" data-height="1440" style="z-index:3"></div>
+      <div id="s2" data-composition-id="s2" data-composition-src="compositions/s2.html" data-start="4.55" data-duration="7.15"
+        data-track-index="2" data-track-kind="graphics" data-width="2560" data-height="1440" style="z-index:2"></div>
+      <div id="s3" data-composition-id="s3" data-composition-src="compositions/s3.html" data-start="11.2" data-duration="10.10"
+        data-track-index="3" data-track-kind="graphics" data-width="2560" data-height="1440" style="z-index:1"></div>
+      <div id="wipe" data-composition-id="wipe" data-composition-src="compositions/wipe.html" data-start="11.2" data-duration="0.50"
+        data-track-index="4" data-track-kind="graphics" data-width="2560" data-height="1440" style="z-index:5"></div>
+      <div id="caps" data-composition-id="caps" data-composition-src="compositions/caps.html" data-start="0" data-duration="21.3"
+        data-track-index="6" data-track-kind="captions" data-width="2560" data-height="1440" style="z-index:8"></div>
+      <!-- 克隆声配音，每句一条（voice.py lines 产出） -->
+      <audio id="vo-v1" class="clip" src="assets/vo/v1.wav" data-start="0.25" data-duration="2.164" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-v2" class="clip" src="assets/vo/v2.wav" data-start="2.75" data-duration="4.01" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-v3" class="clip" src="assets/vo/v3.wav" data-start="7.05" data-duration="3.127" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-v4" class="clip" src="assets/vo/v4.wav" data-start="10.45" data-duration="0.799" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-v5" class="clip" src="assets/vo/v5.wav" data-start="11.85" data-duration="2.628" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-v6" class="clip" src="assets/vo/v6.wav" data-start="14.85" data-duration="2.631" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo-v7" class="clip" src="assets/vo/v7.wav" data-start="17.85" data-duration="2.222" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

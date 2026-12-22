@@ -1,0 +1,86 @@
+<template>
+  <style>
+    @font-face { font-family: "SongBlack"; src: url("assets/fonts/SongtiSC-Black-sub.ttf"); }
+    @font-face { font-family: "SongBold"; src: url("assets/fonts/SongtiSC-Bold-sub.ttf"); }
+    @font-face { font-family: "PFMed"; src: url("assets/fonts/PingFangSC-Medium-sub.ttf"); }
+    @font-face { font-family: "CharterB"; src: url("assets/fonts/Charter-Bold-sub.ttf"); }
+    @font-face { font-family: "Hand"; src: url("assets/fonts/HannotateSC-Bold-sub.ttf"); }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root { background: #F6EED1; }
+    #m-band { position: absolute; left: 0; top: 0; width: 10600px; height: 1750px; }
+    .tile { position: absolute; top: 0; height: 1750px; }
+    .tb { opacity: 0; }
+    #m-svg { position: absolute; left: 0; top: 0; }
+    #m-label { position: absolute; left: 796.7px; top: 553.3px; font-family: "Hand"; font-size: 80.0px; line-height: 80.0px; color: #E8492F; opacity: 0; transform-origin: 50% 50%; }
+    #m-pin { position: absolute; left: 960px; top: 400px; width: 640px; height: 640px; }
+  </style>
+  <div id="root" data-composition-id="map" data-width="2560" data-height="1440">
+    <div id="m-band">
+      <img class="tile" src="assets/map/t0.jpg" style="left:0px; width:2652px" alt="">
+      <img class="tile" src="assets/map/t1.jpg" style="left:2648px; width:2654px" alt="">
+      <img class="tile" src="assets/map/t2.jpg" style="left:5298px; width:2654px" alt="">
+      <img class="tile" src="assets/map/t3.jpg" style="left:7948px; width:2652px" alt="">
+      <img class="tile tb" src="assets/map/t0_b.jpg" style="left:0px; width:2652px" alt="">
+      <img class="tile tb" src="assets/map/t1_b.jpg" style="left:2648px; width:2654px" alt="">
+      <img class="tile tb" src="assets/map/t2_b.jpg" style="left:5298px; width:2654px" alt="">
+      <img class="tile tb" src="assets/map/t3_b.jpg" style="left:7948px; width:2652px" alt="">
+      <svg id="m-svg" width="2300" height="1750" viewBox="0 0 2300 1750">
+        <defs>
+          <mask id="mk0" maskUnits="userSpaceOnUse" x="0" y="0" width="2300" height="1750"><path id="mk0p" d="M 1060 256 L 1765 256" stroke="#fff" stroke-width="60.0" fill="none" stroke-dasharray="705.0 705.0" stroke-dashoffset="705.0"/></mask>
+          <mask id="mk1" maskUnits="userSpaceOnUse" x="0" y="0" width="2300" height="1750"><path id="mk1p" d="M 1765 256 L 1755 922" stroke="#fff" stroke-width="60.0" fill="none" stroke-dasharray="666.0751 666.0751" stroke-dashoffset="666.0751"/></mask>
+          <mask id="mk2" maskUnits="userSpaceOnUse" x="0" y="0" width="2300" height="1750"><path id="mk2p" d="M 1755 922 L 1840.6342537014807 993.3333333333335" stroke="#fff" stroke-width="60.0" fill="none" stroke-dasharray="111.4525 111.4525" stroke-dashoffset="111.4525"/></mask>
+        </defs>
+        <path d="M 1060 256 L 1765 256" stroke="#E8492F" stroke-width="30.7" stroke-dasharray="73.3 26.7" fill="none" mask="url(#mk0)"/>
+        <path d="M 1765 256 L 1755 922" stroke="#E8492F" stroke-width="30.7" stroke-dasharray="73.3 26.7" fill="none" mask="url(#mk1)"/>
+        <path d="M 1755 922 L 1840.6342537014807 993.3333333333335" stroke="#E8492F" stroke-width="30.7" stroke-dasharray="73.3 26.7" fill="none" mask="url(#mk2)"/>
+      </svg>
+      <div id="m-label">加州</div>
+    </div>
+    <img id="m-pin" src="assets/img/pin_sue.png" alt="">
+  </div>
+  <script>
+    (function () {
+      const Q = (name, dur) => { const e = gsap.parseEase(name); const n = Math.max(1, Math.round(dur * 12));
+        return p => e(Math.min(1, Math.floor(p * n + 1e-6) / n)); };
+      gsap.set("#m-band", { x: -12494.5, y: -705.0, scale: 1.5, transformOrigin: "0 0" });
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#m-band", { x: -12328.1, y: -698.8 }, 0.8334);
+      tl.set("#m-band", { x: -11889.4, y: -682.3 }, 0.9167);
+      tl.set("#m-band", { x: -10981.7, y: -648.3 }, 1.0);
+      tl.set("#m-band", { x: -9741.2, y: -601.7 }, 1.0834);
+      tl.set("#m-band", { x: -8440.2, y: -553.0 }, 1.1667);
+      tl.set("#m-band", { x: -7139.2, y: -504.2 }, 1.25);
+      tl.set("#m-band", { x: -5898.7, y: -457.6 }, 1.3334);
+      tl.set("#m-band", { x: -4839.7, y: -417.9 }, 1.4167);
+      tl.set("#m-band", { x: -3992.6, y: -386.2 }, 1.5);
+      tl.set("#m-band", { x: -3314.8, y: -360.7 }, 1.5834);
+      tl.set("#m-band", { x: -2772.7, y: -340.4 }, 1.6667);
+      tl.set("#m-band", { x: -2338.9, y: -324.1 }, 1.75);
+      tl.set("#m-band", { x: -1991.9, y: -311.1 }, 1.8334);
+      tl.set("#m-band", { x: -1714.3, y: -300.7 }, 1.9167);
+      tl.set("#m-band", { x: -1492.2, y: -292.4 }, 2.0);
+      tl.set("#m-band", { x: -1314.6, y: -285.7 }, 2.0834);
+      tl.set("#m-band", { x: -1172.4, y: -280.4 }, 2.1667);
+      tl.set("#m-band", { x: -1058.7, y: -276.1 }, 2.25);
+      tl.set("#m-band", { x: -967.8, y: -272.7 }, 2.3334);
+      tl.set("#m-band", { x: -895.0, y: -270.0 }, 2.4167);
+      tl.set(".tb", { opacity: 1 }, 1.0);
+      tl.set(".tb", { opacity: 0 }, 1.6667);
+      tl.set("#mk0p", { attr: { "stroke-dashoffset": 528.75 } }, 2.5);
+      tl.set("#mk0p", { attr: { "stroke-dashoffset": 352.5 } }, 2.5833);
+      tl.set("#mk0p", { attr: { "stroke-dashoffset": 176.25 } }, 2.6667);
+      tl.set("#mk0p", { attr: { "stroke-dashoffset": 0.0 } }, 2.75);
+      tl.set("#mk1p", { attr: { "stroke-dashoffset": 499.5563 } }, 2.8334);
+      tl.set("#mk1p", { attr: { "stroke-dashoffset": 333.0375 } }, 2.9167);
+      tl.set("#mk1p", { attr: { "stroke-dashoffset": 166.5188 } }, 3.0001);
+      tl.set("#mk1p", { attr: { "stroke-dashoffset": 0.0 } }, 3.0834);
+      tl.set("#mk2p", { attr: { "stroke-dashoffset": 83.5894 } }, 3.1667);
+      tl.set("#mk2p", { attr: { "stroke-dashoffset": 55.7263 } }, 3.25);
+      tl.set("#mk2p", { attr: { "stroke-dashoffset": 27.8631 } }, 3.3334);
+      tl.set("#mk2p", { attr: { "stroke-dashoffset": 0.0 } }, 3.4167);
+      tl.set("#m-label", { opacity: 1 }, 3.5834);
+      tl.fromTo("#m-label", { scale: 1.05 }, { scale: 1, duration: 0.25, ease: Q("power2.out", 0.25), immediateRender: false }, 3.5834);
+      window.__timelines["map"] = tl;
+    })();
+  </script>
+</template>

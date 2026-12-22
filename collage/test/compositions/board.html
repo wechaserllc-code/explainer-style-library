@@ -1,0 +1,165 @@
+<template>
+  <style>
+    @font-face { font-family: "SongBlack"; src: url("assets/fonts/SongtiSC-Black-sub.ttf"); }
+    @font-face { font-family: "SongBold"; src: url("assets/fonts/SongtiSC-Bold-sub.ttf"); }
+    @font-face { font-family: "PFMed"; src: url("assets/fonts/PingFangSC-Medium-sub.ttf"); }
+    @font-face { font-family: "CharterB"; src: url("assets/fonts/Charter-Bold-sub.ttf"); }
+    @font-face { font-family: "Hand"; src: url("assets/fonts/HannotateSC-Bold-sub.ttf"); }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #cam { position: absolute; left: 0; top: 0; width: 5120px; height: 2880px; background: #F7F7EC; transform-origin: 0 0; }
+    .ch { opacity: 0; }
+    #b-year { position: absolute; left: 102px; top: 250px; font-family: "CharterB"; font-size: 480px; line-height: 480px; color: #15120F; }
+    .clipimg { position: absolute; opacity: 0; mix-blend-mode: multiply; transform-origin: 50% 50%; }
+    #b-clipH { left: 1330px; top: 330px; }
+    #b-clipA { left: 700px; top: 800px; width: 1750px; }
+    #b-photo { position: absolute; left: 3080px; top: 220px; width: 720px; opacity: 0; transform-origin: 50% 50%; }
+    #b-photo img { display: block; width: 720px; height: 795px; }
+    .lab { font-family: "SongBold"; font-size: 80px; line-height: 80px; color: #15120F; white-space: nowrap; }
+    #b-photo .lab { margin-top: 35px; }
+    #b-arrow { position: absolute; left: 2420px; top: 540px; width: 700px; height: 450px; }
+    #b-circle { position: absolute; left: 3786px; top: 1802px; width: 1091px; height: 465px; }
+    .hand { position: absolute; left: 0; top: 0; opacity: 0; }
+    .card { position: absolute; background: #FFFFFD; opacity: 0; transform-origin: 50% 50%; }
+    #b-card1 { left: 2760px; top: 1700px; width: 960px; height: 700px; }
+    #b-card2 { left: 3880px; top: 1700px; width: 1040px; height: 700px; }
+    .card .lab { position: absolute; left: 60px; top: 50px; }
+    .card .num { position: absolute; left: 60px; top: 170px; font-family: "CharterB"; font-size: 300px; line-height: 300px; color: #15120F; white-space: nowrap; }
+    .card .small { position: absolute; left: 60px; top: 560px; font-family: "SongBold"; font-size: 48px; line-height: 48px; color: #15120F; }
+    #b-card1-in { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="board" data-width="2560" data-height="1440">
+    <div id="cam">
+      <div id="b-year"><span id="yr0" class="ch">1</span><span id="yr1" class="ch">9</span><span id="yr2" class="ch">6</span><span id="yr3" class="ch">6</span></div>
+      <img id="b-clipH" class="clipimg" src="assets/img/clip_header.png" alt="">
+      <img id="b-clipA" class="clipimg" src="assets/img/clip_act.png" alt="">
+      <div id="b-photo"><img src="assets/img/photo_sue.jpg" alt=""><div class="lab">小费抵扣</div></div>
+      <div id="b-arrow">
+        <img id="ar-d0" class="hand" src="assets/hand/arrow_d0.png" alt="">
+        <img id="ar-d1" class="hand" src="assets/hand/arrow_d1.png" alt="">
+        <img id="ar-d2" class="hand" src="assets/hand/arrow_d2.png" alt="">
+        <img id="ar-d3" class="hand" src="assets/hand/arrow_d3.png" alt="">
+        <img id="ar-d4" class="hand" src="assets/hand/arrow_d4.png" alt="">
+        <img id="ar-d5" class="hand" src="assets/hand/arrow_d5.png" alt="">
+        <img id="ar-d6" class="hand" src="assets/hand/arrow_d6.png" alt="">
+        <img id="ar-b0" class="hand" src="assets/hand/arrow_b0.png" alt="">
+        <img id="ar-b1" class="hand" src="assets/hand/arrow_b1.png" alt="">
+        <img id="ar-b2" class="hand" src="assets/hand/arrow_b2.png" alt="">
+      </div>
+      <div id="b-card1" class="card"><div id="b-card1-in"><div class="lab">联邦最低工资</div><div class="num">$7.25</div><div class="small">2009 年起</div></div></div>
+      <div id="b-card2" class="card"><div class="lab">小费员工现金时薪</div><div class="num">$2.13</div><div class="small">1991 年起</div></div>
+      <div id="b-circle">
+        <img id="ci-d0" class="hand" src="assets/hand/circle_d0.png" alt="">
+        <img id="ci-d1" class="hand" src="assets/hand/circle_d1.png" alt="">
+        <img id="ci-d2" class="hand" src="assets/hand/circle_d2.png" alt="">
+        <img id="ci-d3" class="hand" src="assets/hand/circle_d3.png" alt="">
+        <img id="ci-d4" class="hand" src="assets/hand/circle_d4.png" alt="">
+        <img id="ci-d5" class="hand" src="assets/hand/circle_d5.png" alt="">
+        <img id="ci-d6" class="hand" src="assets/hand/circle_d6.png" alt="">
+        <img id="ci-d7" class="hand" src="assets/hand/circle_d7.png" alt="">
+        <img id="ci-d8" class="hand" src="assets/hand/circle_d8.png" alt="">
+        <img id="ci-d9" class="hand" src="assets/hand/circle_d9.png" alt="">
+        <img id="ci-d10" class="hand" src="assets/hand/circle_d10.png" alt="">
+        <img id="ci-d11" class="hand" src="assets/hand/circle_d11.png" alt="">
+        <img id="ci-d12" class="hand" src="assets/hand/circle_d12.png" alt="">
+        <img id="ci-b0" class="hand" src="assets/hand/circle_b0.png" alt="">
+        <img id="ci-b1" class="hand" src="assets/hand/circle_b1.png" alt="">
+        <img id="ci-b2" class="hand" src="assets/hand/circle_b2.png" alt="">
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const Q = (name, dur) => { const e = gsap.parseEase(name); const n = Math.max(1, Math.round(dur * 12));
+        return p => e(Math.min(1, Math.floor(p * n + 1e-6) / n)); };
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#yr0", { opacity: 1 }, 0.0);
+      tl.set("#yr1", { opacity: 1 }, 0.0833);
+      tl.set("#yr2", { opacity: 1 }, 0.1667);
+      tl.set("#yr3", { opacity: 1 }, 0.25);
+      tl.set("#b-clipH", { opacity: 1 }, 0.3333);
+      tl.fromTo("#b-clipH", { scale: 1.05 }, { scale: 1, duration: 0.25, ease: Q("power2.out", 0.25), immediateRender: false }, 0.3333);
+      tl.set("#b-clipA", { opacity: 1 }, 0.6667);
+      tl.fromTo("#b-clipA", { scale: 1.05 }, { scale: 1, duration: 0.25, ease: Q("power2.out", 0.25), immediateRender: false }, 0.6667);
+      tl.fromTo("#cam", { x: 0 }, { x: -1340, duration: 1.1667, ease: Q("power2.inOut", 1.1667), immediateRender: false }, 2.5);
+      tl.set("#b-photo", { opacity: 1 }, 3.75);
+      tl.fromTo("#b-photo", { scale: 1.05 }, { scale: 1, duration: 0.25, ease: Q("power2.out", 0.25), immediateRender: false }, 3.75);
+      tl.set("#ar-d0", { opacity: 1 }, 4.0833);
+      tl.set("#ar-d0", { opacity: 0 }, 4.1666);
+      tl.set("#ar-d1", { opacity: 1 }, 4.1666);
+      tl.set("#ar-d1", { opacity: 0 }, 4.25);
+      tl.set("#ar-d2", { opacity: 1 }, 4.25);
+      tl.set("#ar-d2", { opacity: 0 }, 4.3333);
+      tl.set("#ar-d3", { opacity: 1 }, 4.3333);
+      tl.set("#ar-d3", { opacity: 0 }, 4.4166);
+      tl.set("#ar-d4", { opacity: 1 }, 4.4166);
+      tl.set("#ar-d4", { opacity: 0 }, 4.5);
+      tl.set("#ar-d5", { opacity: 1 }, 4.5);
+      tl.set("#ar-d5", { opacity: 0 }, 4.5833);
+      tl.set("#ar-d6", { opacity: 1 }, 4.5833);
+      tl.set("#ar-d6", { opacity: 0 }, 4.6666);
+      tl.set("#ar-b0", { opacity: 1 }, 4.6666);
+      tl.set("#ar-b0", { opacity: 0 }, 4.75);
+      tl.set("#ar-b1", { opacity: 1 }, 4.75);
+      tl.set("#ar-b1", { opacity: 0 }, 4.8333);
+      tl.set("#ar-b2", { opacity: 1 }, 4.8333);
+      tl.set("#ar-b2", { opacity: 0 }, 4.9166);
+      tl.set("#ar-b0", { opacity: 1 }, 4.9166);
+      tl.set("#ar-b0", { opacity: 0 }, 5.0);
+      tl.set("#ar-b1", { opacity: 1 }, 5.0);
+      tl.set("#ar-b1", { opacity: 0 }, 5.0833);
+      tl.set("#ar-b2", { opacity: 1 }, 5.0833);
+      tl.set("#ar-b2", { opacity: 0 }, 5.1666);
+      tl.set("#ar-b0", { opacity: 1 }, 5.1666);
+      tl.set("#ar-b0", { opacity: 0 }, 5.25);
+      tl.set("#ar-b1", { opacity: 1 }, 5.25);
+      tl.set("#ar-b1", { opacity: 0 }, 5.3333);
+      tl.set("#ar-b2", { opacity: 1 }, 5.3333);
+      tl.set("#ar-b2", { opacity: 0 }, 5.4166);
+      tl.set("#ar-b0", { opacity: 1 }, 5.4166);
+      tl.set("#ar-b0", { opacity: 0 }, 5.5);
+      tl.set("#ar-b1", { opacity: 1 }, 5.5);
+      tl.set("#cam", { x: -2560, y: -1440 }, 9.1667);
+      tl.set("#b-card1", { opacity: 1 }, 9.1667);
+      tl.fromTo("#b-card1", { scale: 1.05 }, { scale: 1, duration: 0.25, ease: Q("power2.out", 0.25), immediateRender: false }, 9.1667);
+      tl.set("#b-card2", { opacity: 1 }, 12.6667);
+      tl.fromTo("#b-card2", { scale: 1.05 }, { scale: 1, duration: 0.25, ease: Q("power2.out", 0.25), immediateRender: false }, 12.6667);
+      tl.set("#b-card1-in", { opacity: 0.6 }, 12.6667);
+      tl.set("#b-card1-in", { opacity: 0.2 }, 12.7084);
+      tl.fromTo("#cam", { x: -2560, y: -1440, scale: 1 }, { x: -4044.288, y: -1984.768, scale: 1.28, duration: 0.9167, ease: Q("power2.inOut", 0.9167), immediateRender: false }, 13.0);
+      tl.set("#ci-d0", { opacity: 1 }, 15.6667);
+      tl.set("#ci-d0", { opacity: 0 }, 15.75);
+      tl.set("#ci-d1", { opacity: 1 }, 15.75);
+      tl.set("#ci-d1", { opacity: 0 }, 15.8334);
+      tl.set("#ci-d2", { opacity: 1 }, 15.8334);
+      tl.set("#ci-d2", { opacity: 0 }, 15.9167);
+      tl.set("#ci-d3", { opacity: 1 }, 15.9167);
+      tl.set("#ci-d3", { opacity: 0 }, 16.0);
+      tl.set("#ci-d4", { opacity: 1 }, 16.0);
+      tl.set("#ci-d4", { opacity: 0 }, 16.0834);
+      tl.set("#ci-d5", { opacity: 1 }, 16.0834);
+      tl.set("#ci-d5", { opacity: 0 }, 16.1667);
+      tl.set("#ci-d6", { opacity: 1 }, 16.1667);
+      tl.set("#ci-d6", { opacity: 0 }, 16.25);
+      tl.set("#ci-d7", { opacity: 1 }, 16.25);
+      tl.set("#ci-d7", { opacity: 0 }, 16.3334);
+      tl.set("#ci-d8", { opacity: 1 }, 16.3334);
+      tl.set("#ci-d8", { opacity: 0 }, 16.4167);
+      tl.set("#ci-d9", { opacity: 1 }, 16.4167);
+      tl.set("#ci-d9", { opacity: 0 }, 16.5);
+      tl.set("#ci-d10", { opacity: 1 }, 16.5);
+      tl.set("#ci-d10", { opacity: 0 }, 16.5834);
+      tl.set("#ci-d11", { opacity: 1 }, 16.5834);
+      tl.set("#ci-d11", { opacity: 0 }, 16.6667);
+      tl.set("#ci-d12", { opacity: 1 }, 16.6667);
+      tl.set("#ci-d12", { opacity: 0 }, 16.75);
+      tl.set("#ci-b0", { opacity: 1 }, 16.75);
+      tl.set("#ci-b0", { opacity: 0 }, 16.8334);
+      tl.set("#ci-b1", { opacity: 1 }, 16.8334);
+      tl.set("#ci-b1", { opacity: 0 }, 16.9167);
+      tl.set("#ci-b2", { opacity: 1 }, 16.9167);
+      tl.set("#ci-b2", { opacity: 0 }, 17.0);
+      tl.set("#ci-b0", { opacity: 1 }, 17.0);
+      window.__timelines["board"] = tl;
+    })();
+  </script>
+</template>

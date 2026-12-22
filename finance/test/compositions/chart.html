@@ -1,0 +1,364 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "HeiHeavy";
+      src: local("Lantinghei SC Heavy"), local("FZLTTHK--GBK1-0");
+      font-weight: 800;
+    }
+    @font-face {
+      font-family: "HeiSemi";
+      src: local("PingFang SC Semibold"), local("PingFangSC-Semibold");
+      font-weight: 600;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0d0c10;
+    }
+    .bg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2560px;
+      height: 1440px;
+    }
+    /* —— 主持人小窗（中档）：x 2.7–19.9%W，y 4.2–56.9%H，4 px 主题色细边 + 12 px 外发光 —— */
+    #c-win {
+      position: absolute;
+      left: 69px;
+      top: 60px;
+      width: 440px;
+      height: 759px;
+      border: 4px solid #d6c66e;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 12px 2px rgba(214, 198, 110, 0.65);
+      background: #2a2326;
+    }
+    #c-win img,
+    #c-win svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    #c-win .tag {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 470px;
+      text-align: center;
+      font-family: "HeiSemi", sans-serif;
+      font-size: 40px;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    #c-win .tag i {
+      display: block;
+      margin-top: 12px;
+      font-style: normal;
+      font-size: 22px;
+      color: rgba(255, 255, 255, 0.55);
+    }
+    /* —— 章节签（第 1 轮对照后改）：关键帧里是“右边斜切的梯形”，不是圆角矩形。
+         主框 x 0–14%W、y 79–90%H；上方图标坐在只描细边的斜切框里（y 70–79%H）；下方小签也是斜切描边框（y 90–95%H）。
+         中文斜体粗黑，字高约 4%H；英文加宽字距，字高约 1.5%H —— */
+    #c-tag {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2560px;
+      height: 1440px;
+    }
+    #c-tag svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2560px;
+      height: 1440px;
+    }
+    #c-tagtext {
+      position: absolute;
+      left: 36px;
+      top: 1162px;
+      opacity: 0;
+    }
+    #c-tagtext b {
+      display: block;
+      font-family: "HeiHeavy", sans-serif;
+      font-size: 62px;
+      line-height: 1;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+      transform: skewX(-8deg);
+      transform-origin: 0 100%;
+    }
+    #c-tagtext i {
+      display: block;
+      margin-top: 16px;
+      font-style: normal;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    #c-subtext {
+      position: absolute;
+      left: 34px;
+      top: 1321px;
+      font-family: "HeiHeavy", sans-serif;
+      font-size: 30px;
+      line-height: 1;
+      color: #e8d9a0;
+      letter-spacing: 0.08em;
+      transform: skewX(-10deg);
+      transform-origin: 0 100%;
+    }
+    /* —— 斜放白卡：x 25–96.5%W、y 7–89%H，rotateY −8° 缓慢回正到 −5.5° —— */
+    #c-card3d {
+      position: absolute;
+      left: 660px;
+      top: 115px;
+      width: 1790px;
+      height: 1150px;
+    }
+    #c-card {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.18);
+    }
+    #c-card svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1790px;
+      height: 1150px;
+    }
+    .ax {
+      font-family: "Oswald", sans-serif;
+      font-size: 38px;
+      fill: #605852;
+    }
+    .yr {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 44px;
+      fill: #605852;
+    }
+    .cn {
+      font-family: "HeiSemi", sans-serif;
+      font-size: 30px;
+      fill: #605852;
+    }
+    .in {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      fill: #0d0c10;
+    }
+    .big {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 88px;
+      fill: #292228;
+    }
+    .mid {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 56px;
+      fill: #605852;
+    }
+    .chip {
+      font-family: "HeiSemi", sans-serif;
+      font-size: 36px;
+      fill: #292228;
+    }
+    /* 标题牌：右上角 x 78–98%W、y 4–17%H，中文字高 4.7%H、英文 1.7%H，渐变 #4895A7 → #6F3CC4，同一透视 */
+    #c-plate {
+      position: absolute;
+      left: 1318px;
+      top: -40px;
+      width: 495px;
+      height: 187px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #4895a7, #6f3cc4);
+      border: 3px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 24px rgba(111, 60, 196, 0.55);
+      text-align: center;
+      padding-top: 30px;
+      color: #ffffff;
+    }
+    #c-plate b {
+      display: block;
+      font-family: "HeiHeavy", sans-serif;
+      font-size: 66px;
+      line-height: 1;
+    }
+    #c-plate i {
+      display: block;
+      margin-top: 16px;
+      font-style: normal;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+      font-size: 26px;
+      letter-spacing: 0.04em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="chart" data-width="2560" data-height="1440">
+    <img class="bg" src="assets/tex/stage.png" alt="" />
+
+    <!-- 主持人小窗（占位剪影） -->
+    <div id="c-win">
+      <img src="assets/tex/set.png" alt="" />
+      <svg viewBox="862 0 835 1440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M1118 600 C1060 640 980 660 880 690 C700 740 610 820 590 1000 L560 1440 L2000 1440 L1970 1000 C1950 820 1860 740 1680 690 C1580 660 1500 640 1442 600 Z" fill="#4d4549" />
+        <rect x="1205" y="500" width="150" height="150" rx="40" fill="#5a5256" />
+        <ellipse cx="1280" cy="330" rx="165" ry="229" fill="#6e666a" />
+      </svg>
+      <div class="tag">本人出镜位<i>小窗 中档 17%W × 53%H</i></div>
+    </div>
+
+    <!-- 章节签：图标框 + 主框 + 小签，一起从左滑入 -->
+    <div id="c-tag">
+      <svg viewBox="0 0 2560 1440" aria-hidden="true">
+        <!-- 图标框：只描细边 -->
+        <polygon points="0,1008 178,1008 192,1134 0,1134" fill="rgba(13,12,16,0.35)" stroke="rgba(255,255,255,0.55)" stroke-width="3" />
+        <g transform="translate(26,1016)">
+          <rect x="4" y="4" width="146" height="100" rx="14" fill="#1b1a22" stroke="#d6c66e" stroke-width="5" />
+          <rect x="4" y="27" width="146" height="15" fill="#9b7748" />
+          <polygon points="114,56 120,72 137,72 123,82 128,98 114,88 100,98 105,82 91,72 108,72" fill="#d6c66e" />
+          <rect x="20" y="62" width="54" height="10" rx="5" fill="#605852" />
+          <rect x="20" y="82" width="36" height="10" rx="5" fill="#605852" />
+        </g>
+        <!-- 主框：右边斜切 -->
+        <defs>
+          <linearGradient id="c-tag-grad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#2e3458" />
+            <stop offset="1" stop-color="#3d4679" />
+          </linearGradient>
+        </defs>
+        <polygon points="0,1138 346,1138 366,1296 0,1296" fill="url(#c-tag-grad)" stroke="rgba(255,255,255,0.6)" stroke-width="3" />
+        <!-- 小签：深底 + 细边，右边斜切 -->
+        <polygon points="0,1302 300,1302 308,1370 0,1370" fill="rgba(13,12,16,0.82)" stroke="#9b7748" stroke-width="3" />
+      </svg>
+      <div id="c-tagtext"><b>会员生意</b><i>Membership Model</i></div>
+      <div id="c-subtext">Costco 会员费</div>
+    </div>
+
+    <!-- 斜放白卡 + 标题牌（同一透视） -->
+    <div id="c-card3d">
+      <div id="c-card">
+        <svg viewBox="0 0 1790 1150" aria-hidden="true">
+          <!-- 网格和坐标 -->
+          <g stroke="#e4e1dc" stroke-width="2">
+            <line x1="200" y1="880" x2="1700" y2="880" stroke="#605852" stroke-width="3" />
+            <line x1="200" y1="673.3" x2="1700" y2="673.3" />
+            <line x1="200" y1="466.7" x2="1700" y2="466.7" />
+            <line x1="200" y1="260" x2="1700" y2="260" />
+          </g>
+          <g class="ax" text-anchor="end">
+            <text x="180" y="892">0</text>
+            <text x="180" y="685">30</text>
+            <text x="180" y="479">60</text>
+            <text x="180" y="272">90</text>
+          </g>
+          <!-- 高亮带：会费上调后的第一个财年（盖在网格线上面） -->
+          <rect id="c-band" x="1400" y="236" width="300" height="644" fill="#fdffa9" />
+          <text class="cn" x="200" y="222">单位：亿美元（财年）</text>
+          <!-- 会员费柱（绿） -->
+          <g id="c-bars" fill="#3fc588">
+            <rect x="275" y="612.7" width="150" height="267.3" />
+            <rect x="575" y="589.3" width="150" height="290.7" />
+            <rect x="875" y="564.5" width="150" height="315.5" />
+            <rect x="1175" y="547.3" width="150" height="332.7" />
+            <rect x="1475" y="513.5" width="150" height="366.5" />
+          </g>
+          <g id="c-inlabels" class="in" text-anchor="middle">
+            <text x="350" y="664">38.8</text>
+            <text x="650" y="641">42.2</text>
+            <text x="950" y="616">45.8</text>
+            <text x="1250" y="599">48.3</text>
+          </g>
+          <!-- 净利润折线（灰） -->
+          <polyline id="c-line" points="350,534.9 650,477.7 950,446.7 1250,372.3 1550,322" fill="none" stroke="#9c9c9c" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+          <g id="c-dots" fill="#9c9c9c" stroke="#ffffff" stroke-width="4">
+            <circle cx="350" cy="534.9" r="13" />
+            <circle cx="650" cy="477.7" r="13" />
+            <circle cx="950" cy="446.7" r="13" />
+            <circle cx="1250" cy="372.3" r="13" />
+            <circle cx="1550" cy="322" r="13" />
+          </g>
+          <!-- 系列签：直接标在图上，不用图例 -->
+          <g id="c-chip-ni">
+            <rect x="435" y="408" width="132" height="54" rx="8" fill="#eeeeee" stroke="#9c9c9c" stroke-width="3" />
+            <text class="chip" x="501" y="448" text-anchor="middle">净利润</text>
+          </g>
+          <g id="c-chip-fee">
+            <rect x="435" y="776" width="132" height="54" rx="8" fill="#d8f3e6" stroke="#3fc588" stroke-width="3" />
+            <text class="chip" x="501" y="816" text-anchor="middle">会员费</text>
+          </g>
+          <!-- 2025 财年的两个数字（数字标签字高 5.3%H） -->
+          <text id="c-big" class="big" x="1550" y="490" text-anchor="middle">53.2</text>
+          <text id="c-mid" class="mid" x="1550" y="286" text-anchor="middle">81.0</text>
+          <!-- 年份 -->
+          <g class="yr" text-anchor="middle">
+            <text x="350" y="945">2021</text>
+            <text x="650" y="945">2022</text>
+            <text x="950" y="945">2023</text>
+            <text x="1250" y="945">2024</text>
+            <text x="1550" y="945">2025</text>
+          </g>
+          <text id="c-note" class="cn" x="1550" y="995" text-anchor="middle" fill="#9b7748">会费上调后首年</text>
+          <text class="cn" x="1720" y="1060" text-anchor="end" style="font-size: 26px">来源：Costco 2022、2025 财年年报和业绩公告</text>
+        </svg>
+      </div>
+      <div id="c-plate"><b>会员费和利润</b><i>Membership Fees &amp; Net Income</i></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // 白卡斜放：rotateY −8° 起，整个镜头缓慢回正 2.5°
+      tl.fromTo("#c-card3d", { rotationY: -8, transformPerspective: 2400 }, { rotationY: -5.5, transformPerspective: 2400, duration: 3.25, ease: "sine.inOut" }, 0);
+
+      // 章节签两拍：底框 0.5 秒从左滑入，文字 0.37 秒淡入上移 8 px
+      tl.fromTo("#c-tag", { x: -380 }, { x: 0, duration: 0.5, ease: "power3.out" }, 0);
+      tl.fromTo("#c-tagtext", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.37, ease: "power2.out" }, 0.5);
+
+      // 高亮带：硬切后 0.2 秒，从左往右擦出 0.3 秒
+      tl.fromTo("#c-band", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 0.2);
+
+      // 柱子依次长出来，柱内数字随后出现
+      const bars = document.querySelectorAll("#c-bars rect");
+      const labs = document.querySelectorAll("#c-inlabels text");
+      bars.forEach((b, i) => {
+        tl.fromTo(b, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.5, ease: "power2.out" }, 0.1 + i * 0.1);
+        if (labs[i]) tl.fromTo(labs[i], { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 0.6 + i * 0.1);
+      });
+
+      // 净利润折线画出来
+      const line = document.querySelector("#c-line");
+      const len = 1300;
+      tl.fromTo(line, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.7, ease: "power1.inOut" }, 0.3);
+      tl.fromTo("#c-dots circle", { opacity: 0 }, { opacity: 1, duration: 0.15, stagger: 0.13, ease: "none" }, 0.3);
+
+      // 系列签和关键数字跟着口播弹出（scale 0.9→1，0.3 秒，back.out）
+      tl.fromTo(["#c-chip-ni", "#c-chip-fee"], { opacity: 0, scale: 0.9, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)", stagger: 0.1 }, 0.9);
+      tl.fromTo("#c-big", { opacity: 0, scale: 0.9, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 1.15);
+      tl.fromTo("#c-mid", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 1.3);
+      tl.fromTo("#c-note", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 1.5);
+
+      window.__timelines["chart"] = tl;
+    })();
+  </script>
+</template>

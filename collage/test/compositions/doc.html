@@ -1,0 +1,53 @@
+<template>
+  <style>
+    @font-face { font-family: "SongBlack"; src: url("assets/fonts/SongtiSC-Black-sub.ttf"); }
+    @font-face { font-family: "SongBold"; src: url("assets/fonts/SongtiSC-Bold-sub.ttf"); }
+    @font-face { font-family: "PFMed"; src: url("assets/fonts/PingFangSC-Medium-sub.ttf"); }
+    @font-face { font-family: "CharterB"; src: url("assets/fonts/Charter-Bold-sub.ttf"); }
+    @font-face { font-family: "Hand"; src: url("assets/fonts/HannotateSC-Bold-sub.ttf"); }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .white { position: absolute; inset: 0; background: #FDFDFD; }
+    #d-page { position: absolute; left: 0; top: 0; width: 2560px; height: 1662px; }
+    #d-page img { position: absolute; left: 0; top: 0; width: 2560px; height: 1662px; }
+    #d-dim { position: absolute; inset: 0; background: #FDFDFD; opacity: 0; }
+    #d-bright { clip-path: polygon(1660.7px 826.4px, 2234.0px 826.4px, 2234.0px 890.9px, 2123.5px 890.9px, 2123.5px 955.4px, 326.2px 955.4px, 326.2px 890.9px, 1660.7px 890.9px); }
+    #d-bar { position: absolute; left: 661.8px; top: 900.1px; width: 1448.3px; height: 47.5px; background: #F6FC22;
+      mix-blend-mode: multiply; transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="doc" data-width="2560" data-height="1440">
+    <div class="white"></div>
+    <div id="d-page">
+      <img id="d-img" src="assets/img/doc830.jpg" alt="">
+      <div id="d-dim"></div>
+      <img id="d-bright" src="assets/img/doc830.jpg" alt="">
+      <div id="d-bar"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const Q = (name, dur) => { const e = gsap.parseEase(name); const n = Math.max(1, Math.round(dur * 12));
+        return p => e(Math.min(1, Math.floor(p * n + 1e-6) / n)); };
+      gsap.set("#d-bar", { scaleX: 0 });
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#d-page", { y: -45.8 }, 0.0833);
+      tl.set("#d-page", { y: -94.4 }, 0.1667);
+      tl.set("#d-page", { y: -127.7 }, 0.25);
+      tl.set("#d-page", { y: -150.5 }, 0.3333);
+      tl.set("#d-page", { y: -167.2 }, 0.4167);
+      tl.set("#d-page", { y: -179.8 }, 0.5);
+      tl.set("#d-page", { y: -190.0 }, 0.5833);
+      tl.set("#d-page", { y: -197.9 }, 0.6667);
+      tl.set("#d-page", { y: -204.5 }, 0.75);
+      tl.set("#d-page", { y: -209.5 }, 0.8333);
+      tl.set("#d-page", { y: -213.2 }, 0.9167);
+      tl.set("#d-page", { y: -216.4 }, 1.0);
+      tl.set("#d-page", { y: -219.0 }, 1.0833);
+      tl.set("#d-page", { y: -220.1 }, 1.1667);
+      tl.set("#d-page", { y: -221 }, 1.25);
+      tl.set("#d-dim", { opacity: 0.45 }, 0.1667);
+      tl.set("#d-dim", { opacity: 0.9 }, 0.2084);
+      tl.fromTo("#d-bar", { scaleX: 0 }, { scaleX: 1, duration: 2.1667, ease: Q("none", 2.1667), immediateRender: false }, 1.25);
+      window.__timelines["doc"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,54 @@
+<template>
+  <style>
+    /* 字幕：字号 88 px（6.1%H，第 1 轮实测 80 px 的白色字身只有 5.1%H，原作 5.6–6.7%H），中心 86%H（1238 px），水平居中，白字 + 6 px 近黑描边 + 4 px 下投影，每行 ≤15 字 */
+    @font-face {
+      font-family: "HeiHeavy";
+      src: local("Lantinghei SC Heavy"), local("FZLTTHK--GBK1-0");
+      font-weight: 800;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .cap {
+      position: absolute;
+      left: 0;
+      width: 2560px;
+      top: 1194px;
+      height: 88px;
+      text-align: center;
+      overflow: visible;
+    }
+    .cap span {
+      display: inline-block;
+      font-family: "HeiHeavy", sans-serif;
+      font-size: 88px;
+      line-height: 88px;
+      color: #ffffff;
+      -webkit-text-stroke: 12px #111111;
+      paint-order: stroke fill;
+      transform: skewX(-6deg) scaleX(0.92); /* 原作字体偏窄：字身高/每字宽约 1.06，兰亭黑只有 0.89，横向压 8% */
+      filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.6));
+    }
+  </style>
+  <div id="root" data-composition-id="caps" data-width="2560" data-height="1440">
+    <div id="cap-1" class="clip cap" data-start="1.2" data-duration="2.13" data-track-index="1"><span>你可能以为它靠卖货赚钱</span></div>
+    <div id="cap-2" class="clip cap" data-start="3.33" data-duration="3.2" data-track-index="1"><span>可它一年卖掉将近2700亿美元的货</span></div>
+    <div id="cap-3" class="clip cap" data-start="6.53" data-duration="1.8" data-track-index="1"><span>会员费只有53亿</span></div>
+    <div id="cap-4" class="clip cap" data-start="8.33" data-duration="2.4" data-track-index="1"><span>却相当于全年净利润的三分之二</span></div>
+    <div id="cap-5" class="clip cap" data-start="10.73" data-duration="2.02" data-track-index="1"><span>它真正卖的 是那张卡</span></div>
+    <div id="cap-6" class="clip cap" data-start="13" data-duration="1.89" data-track-index="1"><span>会员费是怎么涨起来的</span></div>
+    <div id="cap-7" class="clip cap" data-start="14.89" data-duration="0.71" data-track-index="1"><span>看这张图</span></div>
+    <!-- 概念卡树：v6 在 16.30 开口，逗号停顿 0.93–1.12 秒；v7 在 19.80 开口，停顿 1.26–1.43 秒（silencedetect −38 dB） -->
+    <div id="cap-8" class="clip cap" data-start="16.3" data-duration="1.12" data-track-index="1"><span>卖货的毛利</span></div>
+    <div id="cap-9" class="clip cap" data-start="17.42" data-duration="2.38" data-track-index="1"><span>八成多被运营开支抵掉</span></div>
+    <div id="cap-10" class="clip cap" data-start="19.8" data-duration="1.43" data-track-index="1"><span>会员费53亿</span></div>
+    <div id="cap-11" class="clip cap" data-start="21.23" data-duration="2.77" data-track-index="1"><span>撑起了营业利润的一半</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["caps"] = tl;
+    })();
+  </script>
+</template>

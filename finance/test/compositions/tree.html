@@ -1,0 +1,354 @@
+<template>
+  <style>
+    /* 概念卡树（3D）：由 tools/build_tree.py 生成，别手改几何；文案、配色、时间点改脚本里的表再重跑。
+       镜头：perspective 20000px（长焦，近似平行投影），平面 rotateZ(-55.2° → -53.2°)、rotateX(51.07°)、歪头 24.77°，推近到 1.16 倍；按原作参考帧反推 */
+    @font-face {
+      font-family: "HeiHeavy";
+      src: local("Lantinghei SC Heavy"), local("FZLTTHK--GBK1-0");
+      font-weight: 800;
+    }
+    @font-face {
+      font-family: "HeiSemi";
+      src: local("PingFang SC Semibold"), local("PingFangSC-Semibold");
+      font-weight: 600;
+    }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0d0b0a; }
+    #t-cam { position: absolute; left: 0; top: 0; width: 2560px; height: 1440px; perspective: 20000px; perspective-origin: 1280px 720px; }
+    .t-world, .t-spin { position: absolute; left: 0; top: 0; width: 2560px; height: 1440px; transform-style: preserve-3d; transform-origin: 1280px 720px; }
+    .t-pan { position: absolute; left: -1120px; top: -1680px; width: 4800px; height: 4800px; transform-style: preserve-3d; }
+    #t-floor { position: absolute; left: 0; top: 0; width: 4800px; height: 4800px; }
+    /* 发光环：同心细圆（SVG）+ 圆盘、能量丝、亮点三张离线 PNG + 环里的字；整组在平面内多转 RING_PSI，让字的基线和原作一样平一点 */
+    #t-ring { position: absolute; left: 1350px; top: 1350px; width: 2100px; height: 2100px; transform-origin: 50% 50%; transform: rotate(5.32deg); }
+    #t-ring > svg.halo { position: absolute; left: 0; top: 0; width: 2100px; height: 2100px; }
+    #t-ring .ri { position: absolute; left: 555px; top: 555px; width: 990px; height: 990px; }
+    #t-ringtxt { position: absolute; left: 555px; top: 555px; width: 990px; height: 990px; text-align: center; }
+    #t-ringtxt b { position: absolute; left: 0; right: 0; top: 404px; font-family: "HeiHeavy", sans-serif; font-weight: 800; font-size: 96px; line-height: 1; letter-spacing: 0.06em;
+      background: linear-gradient(180deg, #ffffff 0%, #e9e4da 45%, #a9a092 56%, #f4efe6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #t-ringtxt i { position: absolute; left: 0; right: 0; top: 520px; font-style: normal; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 32px; letter-spacing: 0.12em; color: #d9d2c4; }
+    #t-ringtxt em { position: absolute; left: 0; right: 0; top: 590px; font-style: normal; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 60px; line-height: 1; color: #f3dfa0; }
+    #t-ringtxt em small { font-family: "HeiHeavy", sans-serif; font-size: 40px; margin-left: 10px; color: #e8d6a0; }
+    /* 卡片：容器 preserve-3d（翻转、落下、抬起），面在上面 14px，四条侧边做厚度，地上一块软影子 */
+    .t-card { position: absolute; transform-style: preserve-3d; }
+    .t-face { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 10px; overflow: hidden; transform: translateZ(14px); }
+    .t-bg { position: absolute; inset: 0; }
+    .t-rim { position: absolute; inset: 0; border-radius: 10px; border: 4px solid #e8dcae; box-shadow: 0 0 22px rgba(225, 232, 210, 0.32), inset 0 0 18px rgba(240, 245, 225, 0.12); }
+    .t-rim::after { content: ""; position: absolute; inset: 9px; border-radius: 5px; border: 1.5px solid rgba(232, 220, 174, 0.38); }
+    .t-txt { position: absolute; left: 0; right: 0; text-align: center; }
+    .t-glow, .t-ttl { position: absolute; left: 0; right: 0; font-family: "HeiHeavy", sans-serif; font-weight: 800; line-height: 1; letter-spacing: 0.06em; white-space: nowrap; }
+    .t-glow { color: transparent; text-shadow: 0 0 16px rgba(255, 214, 120, 0.55), 0 3px 2px rgba(40, 24, 6, 0.7); }
+    .t-ttl { background: linear-gradient(180deg, #fffbe9 0%, #f6e3a2 50%, #d9b763 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .t-en { position: absolute; left: 0; right: 0; font-family: "Montserrat", sans-serif; font-weight: 700; letter-spacing: 0.05em; color: #f4f1e6; white-space: nowrap; }
+    .t-orn { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+    .t-grey { position: absolute; inset: 0; background: linear-gradient(135deg, #4b4643 0%, #35302d 60%, #2a2624 100%); opacity: 0; }
+    .t-xb { position: absolute; left: 50%; top: 50%; height: 0; width: 0; }
+    .t-xb i { position: absolute; display: block; left: 0; top: 0; background: rgba(150, 142, 134, 0.42); }
+    .t-hi { position: absolute; inset: -2px; border-radius: 12px; border: 6px solid #fff0b8; box-shadow: 0 0 46px 10px rgba(255, 214, 120, 0.85), inset 0 0 40px rgba(255, 226, 150, 0.55); opacity: 0; }
+    .t-side { position: absolute; }
+    .t-shadow { position: absolute; border-radius: 16px; background: rgba(0, 0, 0, 0.6); box-shadow: 0 0 60px 34px rgba(0, 0, 0, 0.55); opacity: 0; }
+    /* 彩带：一条带子三段（起、平、落），段和段之间折一下；每段里面一层做展开（scaleX） */
+    .t-rib { position: absolute; transform-style: preserve-3d; transform-origin: 0 50%; }
+    .t-seg { position: absolute; left: 0; top: 0; height: 116px; transform-origin: 0 50%; transform-style: preserve-3d; }
+    .t-sin { position: absolute; inset: 0; transform-origin: 0 50%; }
+    .t-sin .f, .t-sin .g, .t-sin .h, .t-sin .s { position: absolute; inset: 0; }
+    .t-sin .f { border-top: 5px solid #fff4a6; border-bottom: 5px solid #fff4a6; box-shadow: 0 0 18px rgba(255, 236, 140, 0.65); }
+    .t-sin .g { inset: -6px 0; background: #2e2a28; opacity: 0; }
+    .t-sin .h { border-top: 7px solid #fffbe0; border-bottom: 7px solid #fffbe0; box-shadow: 0 0 34px 6px rgba(255, 230, 140, 0.9); opacity: 0; }
+    /* 细连线和小标签：奶油色细线 + 三角箭头；小签深底、3 px 奶油色描边 */
+    .t-link { position: absolute; overflow: visible; }
+    .t-lab { position: absolute; }
+    .t-lab span { display: block; transform: translate(-50%, -50%); padding: 10px 20px 9px; border-radius: 9px; background: rgba(17, 15, 12, 0.94); border: 3px solid #dcd8c0;
+      font-family: "HeiHeavy", sans-serif; font-weight: 800; font-size: 54px; line-height: 1; letter-spacing: 0.08em; color: #f4efdc; white-space: nowrap; }
+    .t-lab em { font-style: normal; color: #d6ea78; }
+    /* 注释：白色大字 + 细横线 + 灰色小字（原作“12人 / 立法、监督、候选人筛选”那种） */
+    .t-ann { position: absolute; white-space: nowrap; }
+    .t-ann b { display: block; font-family: "HeiHeavy", sans-serif; font-weight: 800; font-size: 46px; line-height: 1; color: #fbf6ea; }
+    .t-ann hr { border: 0; height: 2px; background: rgba(214, 204, 180, 0.6); margin: 12px 0 10px; width: 330px; }
+    .t-ann i { display: block; font-style: normal; font-family: "HeiSemi", sans-serif; font-weight: 600; font-size: 29px; line-height: 1; color: #b9ae98; letter-spacing: 0.04em; }
+    /* 圆形主持人小窗（2D，压在 3D 画面上）：原作参考帧实测圆心 (11.5%W, 79.0%H)，直径 30.1%H */
+    #t-host { position: absolute; left: 77px; top: 921px; width: 434px; height: 434px; border-radius: 50%; overflow: hidden; border: 4px solid #d2c8a0; box-shadow: 0 0 14px 3px rgba(210, 200, 160, 0.55); background: #2a2326; }
+    #t-host img, #t-host svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    #t-host .tag { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-family: "HeiSemi", sans-serif; font-size: 34px; line-height: 1; color: rgba(255, 255, 255, 0.82); }
+    #t-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 80% at 52% 52%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%); }
+    #t-src { position: absolute; right: 69px; top: 1370px; padding: 8px 14px; border-radius: 6px; background: rgba(8, 7, 6, 0.72); font-family: "HeiSemi", sans-serif; font-size: 26px; line-height: 1; color: rgba(255, 255, 255, 0.6); }
+  </style>
+
+  <div id="root" data-composition-id="tree" data-width="2560" data-height="1440" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="t-cam">
+      <div class="t-world" id="t-wf">
+        <div class="t-spin" id="t-sf">
+          <div class="t-pan" id="t-pf">
+            <img id="t-floor" src="assets/tex/tree_floor.jpg" alt="" />
+            <div class="t-shadow" id="c1-sh" style="left:2271px;top:1581px;width:506px;height:357px"></div>
+            <div class="t-shadow" id="c2-sh" style="left:1121px;top:2106px;width:506px;height:357px"></div>
+            <div class="t-shadow" id="c3-sh" style="left:3104px;top:2266px;width:617px;height:435px"></div>
+            <div class="t-shadow" id="c4-sh" style="left:1490px;top:1511px;width:427px;height:296px"></div>
+            <div class="t-shadow" id="c5-sh" style="left:1174px;top:2516px;width:427px;height:296px"></div>
+            <div class="t-shadow" id="c6-sh" style="left:3485px;top:2885px;width:427px;height:296px"></div>
+            <div class="t-shadow" id="c7-sh" style="left:3971px;top:2170px;width:427px;height:296px"></div>
+            <svg class="t-link" id="l1" style="left:1863px;top:1613px;width:422px;height:133px" viewBox="0 0 422 133" aria-hidden="true"><path id="l1-p" d="M40.0,40.0 Q205.2,60.2 356.6,78.6" fill="none" stroke="#e8dcae" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="319" stroke-dashoffset="319" /><polygon id="l1-ah" points="382.4,81.8 350.5,62.8 346.8,92.5" fill="#e8dcae" opacity="0" /></svg>
+            <svg class="t-link" id="l2" style="left:1535px;top:2442px;width:534px;height:188px" viewBox="0 0 534 188" aria-hidden="true"><path id="l2-p" d="M493.9,40.0 Q272.8,89.0 65.4,135.1" fill="none" stroke="#e8dcae" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="439" stroke-dashoffset="439" /><polygon id="l2-ah" points="40.0,140.7 76.4,148.0 69.9,118.7" fill="#e8dcae" opacity="0" /></svg>
+            <svg class="t-link" id="l3" style="left:3460px;top:2629px;width:169px;height:251px" viewBox="0 0 169 251" aria-hidden="true"><path id="l3-p" d="M128.8,210.7 Q87.2,130.7 52.0,63.1" fill="none" stroke="#e8dcae" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="166" stroke-dashoffset="166" /><polygon id="l3-ah" points="40.0,40.0 42.4,77.1 69.0,63.2" fill="#e8dcae" opacity="0" /></svg>
+            <svg class="t-link" id="l4" style="left:3655px;top:2292px;width:318px;height:139px" viewBox="0 0 318 139" aria-hidden="true"><path id="l4-p" d="M277.8,40.0 Q164.8,64.3 65.4,85.6" fill="none" stroke="#e8dcae" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="217" stroke-dashoffset="217" /><polygon id="l4-ah" points="40.0,91.0 76.4,98.6 70.1,69.2" fill="#e8dcae" opacity="0" /></svg>
+            <svg class="t-link" id="l5" style="left:1573px;top:1801px;width:712px;height:368px" viewBox="0 0 712 368" aria-hidden="true"><defs><mask id="l5-m" maskUnits="userSpaceOnUse"><path id="l5-mp" d="M40.0,328.4 Q350.3,186.7 647.9,50.8" fill="none" stroke="#fff" stroke-width="30" stroke-dasharray="668" stroke-dashoffset="668" /></mask></defs><path d="M40.0,328.4 Q350.3,186.7 647.9,50.8" fill="none" stroke="#f1e6bd" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 17" mask="url(#l5-m)" /><polygon id="l5-ah" points="671.5,40.0 634.4,40.5 646.8,67.8" fill="#f1e6bd" opacity="0" /></svg>
+            <div class="t-ann" id="c1-ann" style="left:2785px;top:1587px;text-align:left"><div style="transform:translateX(0)"><b id="c1-ann1">300.3 亿</b><hr /><i id="c1-ann2">净销售额 − 商品成本</i></div></div>
+            <div class="t-ann" id="c2-ann" style="left:1105px;top:1939px;text-align:left"><div style="transform:translateX(0)"><b id="c2-ann1">249.7 亿</b><hr /><i id="c2-ann2">销售、管理和一般费用</i></div></div>
+            <div class="t-ann" id="c3-ann" style="left:3386px;top:2049px;text-align:center"><div style="transform:translateX(-50%)"><b id="c3-ann1">53.2 亿</b><hr /><i id="c3-ann2" style="color:#c9ffd9;font-size:36px">占营业利润 51%</i></div></div>
+            <div class="t-ann" id="c4-ann" style="left:1474px;top:1397px;text-align:left"><div style="transform:translateX(0)"><b id="c4-ann1">2699 亿</b></div></div>
+            <div class="t-ann" id="c5-ann" style="left:1609px;top:2522px;text-align:left"><div style="transform:translateX(0)"><b id="c5-ann1">81.0 亿</b></div></div>
+            <div class="t-ann" id="c6-ann" style="left:3672px;top:3181px;text-align:center"><div style="transform:translateX(-50%)"><b id="c6-ann1">$65 / 年</b><hr /><i id="c6-ann2">美国、加拿大</i></div></div>
+            <div class="t-ann" id="c7-ann" style="left:4159px;top:2466px;text-align:center"><div style="transform:translateX(-50%)"><b id="c7-ann1">$130 / 年</b><hr /><i id="c7-ann2">美国、加拿大</i></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="t-world" id="t-wr">
+        <div class="t-spin" id="t-sr">
+          <div class="t-pan" id="t-pr">
+            <div id="t-ring">
+              <svg class="halo" viewBox="0 0 2100 2100" aria-hidden="true"><g fill="none" stroke="#6a2a24"><circle cx="1050.0" cy="1050.0" r="455" stroke-width="4" stroke-opacity="0.55" /><circle cx="1050.0" cy="1050.0" r="540" stroke-width="3" stroke-opacity="0.4" /><circle cx="1050.0" cy="1050.0" r="660" stroke-width="3.5" stroke-opacity="0.45" /><circle cx="1050.0" cy="1050.0" r="820" stroke-width="3" stroke-opacity="0.3" /><circle cx="1050.0" cy="1050.0" r="1010" stroke-width="2.5" stroke-opacity="0.22" /></g></svg>
+              <img class="ri" src="assets/tex/tree_disc.png" alt="" />
+              <img class="ri" id="t-ring-glow" src="assets/tex/tree_ring.png" alt="" />
+              <img class="ri" id="t-ring-spark" src="assets/tex/tree_spark.png" alt="" />
+              <svg class="ri" viewBox="0 0 990 990" aria-hidden="true">
+                <g transform="rotate(-2.4 495.0 495.0)" fill="none" stroke-linecap="round">
+                  <circle id="t-arc-w" cx="495.0" cy="495.0" r="393" stroke="#53d68b" stroke-opacity="0.45" stroke-width="46" stroke-dasharray="2469.3" stroke-dashoffset="2469.3" />
+                  <circle id="t-arc" cx="495.0" cy="495.0" r="393" stroke="#c9ffd9" stroke-width="16" stroke-dasharray="2469.3" stroke-dashoffset="2469.3" />
+                </g>
+                <g fill="none" stroke="#d8d0c0" stroke-width="2.4" stroke-linecap="round" opacity="0.85">
+                  <path d="M375.0 376 H473.0 M517.0 376 H615.0 M473.0 376 L495.0 356 L517.0 376 L495.0 394 Z M431.0 376 q 12 -16 24 0 M535.0 376 q 12 -16 24 0" />
+                  <path d="M375.0 700 H473.0 M517.0 700 H615.0 M473.0 700 L495.0 682 L517.0 700 L495.0 718 Z M431.0 700 q 12 16 24 0 M535.0 700 q 12 16 24 0" />
+                </g>
+              </svg>
+              <div id="t-ringtxt"><b>营业利润</b><i>OPERATING INCOME</i><em>103.8<small>亿美元</small></em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="t-world" id="t-wc">
+        <div class="t-spin" id="t-sc">
+          <div class="t-pan" id="t-pc">
+            <div class="t-rib" id="r1" style="left:2453px;top:1980px;width:136px;height:116px;transform:rotate(-81.70deg)">
+              <div class="t-seg" style="width:124.6px;transform:rotateY(-62deg)"><div class="t-sin" id="r1-s0" style="background:linear-gradient(90deg, #ffe874 0%, #ffcf62 100%)"><div class="s" style="background:rgba(30,6,20,0.1)"></div><div class="f"></div><div class="h"></div><div class="g"></div></div></div>
+              <div class="t-seg" style="width:26.0px;transform:translate3d(58.5px, 0, 110px)"><div class="t-sin" id="r1-s1" style="background:linear-gradient(90deg, #ffcf62 0%, #f7915f 35%, #e8567f 75%, #d8428f 100%)"><div class="s" style="background:rgba(30,6,20,0.0)"></div><div class="f"></div><div class="h"></div><div class="g"></div></div></div>
+              <div class="t-seg" style="width:108.7px;transform:translate3d(84.5px, 0, 110px) rotateY(62deg)"><div class="t-sin" id="r1-s2" style="background:linear-gradient(90deg, #d8428f 0%, #b9389c 100%)"><div class="s" style="background:rgba(30,6,20,0.28)"></div><div class="f"></div><div class="h"></div><div class="g"></div></div></div>
+            </div>
+            <div class="t-rib" id="r2" style="left:2038px;top:2291px;width:441px;height:116px;transform:rotate(-171.92deg)">
+              <div class="t-seg" style="width:124.6px;transform:rotateY(-62deg)"><div class="t-sin" id="r2-s0" style="background:linear-gradient(90deg, #ffe874 0%, #ffcf62 100%)"><div class="s" style="background:rgba(30,6,20,0.1)"></div><div class="f"></div><div class="h"></div><div class="g"></div></div></div>
+              <div class="t-seg" style="width:331.6px;transform:translate3d(58.5px, 0, 110px)"><div class="t-sin" id="r2-s1" style="background:linear-gradient(90deg, #ffcf62 0%, #f7915f 35%, #e8567f 75%, #d8428f 100%)"><div class="s" style="background:rgba(30,6,20,0.0)"></div><div class="f"></div><div class="h"></div><div class="g"></div></div></div>
+              <div class="t-seg" style="width:108.7px;transform:translate3d(390.1px, 0, 110px) rotateY(62deg)"><div class="t-sin" id="r2-s2" style="background:linear-gradient(90deg, #d8428f 0%, #b9389c 100%)"><div class="s" style="background:rgba(30,6,20,0.28)"></div><div class="f"></div><div class="h"></div><div class="g"></div></div></div>
+            </div>
+            <div class="t-rib" id="r3" style="left:2766px;top:2360px;width:313px;height:116px;transform:rotate(2.88deg)">
+              <div class="t-seg" style="width:124.6px;transform:rotateY(-62deg)"><div class="t-sin" id="r3-s0" style="background:linear-gradient(90deg, #ffe874 0%, #ffcf62 100%)"><div class="s" style="background:rgba(30,6,20,0.1)"></div><div class="f"></div><div class="h"></div><div class="g"></div></div></div>
+              <div class="t-seg" style="width:203.3px;transform:translate3d(58.5px, 0, 110px)"><div class="t-sin" id="r3-s1" style="background:linear-gradient(90deg, #ffcf62 0%, #f7915f 35%, #e8567f 75%, #d8428f 100%)"><div class="s" style="background:rgba(30,6,20,0.0)"></div><div class="f"></div><div class="h"></div><div class="g"></div></div></div>
+              <div class="t-seg" style="width:108.7px;transform:translate3d(261.8px, 0, 110px) rotateY(62deg)"><div class="t-sin" id="r3-s2" style="background:linear-gradient(90deg, #d8428f 0%, #b9389c 100%)"><div class="s" style="background:rgba(30,6,20,0.28)"></div><div class="f"></div><div class="h"></div><div class="g"></div></div></div>
+            </div>
+            <div class="t-card" id="c1" style="left:2245px;top:1547px;width:506px;height:357px">
+              <div class="t-side" style="left:0;top:357px;width:506px;height:14px;background:#16283a;transform-origin:50% 0;transform:rotateX(90deg)"></div><div class="t-side" style="left:0;top:-14px;width:506px;height:14px;background:#16283a;transform-origin:50% 100%;transform:rotateX(-90deg)"></div><div class="t-side" style="left:-14px;top:0;width:14px;height:357px;background:#16283a;transform-origin:100% 50%;transform:rotateY(90deg)"></div><div class="t-side" style="left:506px;top:0;width:14px;height:357px;background:#16283a;transform-origin:0 50%;transform:rotateY(-90deg)"></div>
+              <div class="t-face">
+                <div class="t-bg" style="background:linear-gradient(135deg, #4a7a82 0%, #2f5770 55%, #253f60 100%)"></div>
+                <div class="t-grey" id="c1-grey"></div>
+                <svg class="t-orn" viewBox="0 0 506 357" aria-hidden="true"><g fill="none" stroke="#efe2b4" stroke-width="2" stroke-linecap="round" opacity="0.75"><path d="M161.0 40 H237.0 M269.0 40 H345.0 M237.0 40 L253.0 26 L269.0 40 L253.0 52 Z M245.0 30 L253.0 16 L261.0 30" /><path d="M22 293 q 0 42 42 42 M22 317 q 18 0 18 18" /><path d="M484 293 q 0 42 -42 42 M484 317 q -18 0 -18 18" /></g></svg>
+                <div class="t-txt" id="c1-txt" style="top:0;height:357px"><div class="t-glow" style="top:108px;font-size:90px">商品毛利</div><div class="t-ttl" style="top:108px;font-size:90px">商品毛利</div><div class="t-en" style="top:216px;font-size:28px">Merchandise Margin</div></div>
+                <div class="t-xb" style="transform:rotate(35.2deg)"><i id="c1-x1" style="width:570px;height:71px;margin-left:-285px;margin-top:-36px"></i></div>
+                <div class="t-xb" style="transform:rotate(-35.2deg)"><i id="c1-x2" style="width:570px;height:71px;margin-left:-285px;margin-top:-36px"></i></div>
+                <div class="t-rim" id="c1-rim" style="border-color:#d9e5cf"></div>
+              </div>
+              <div class="t-hi" id="c1-hi" style="transform:translateZ(15px)"></div>
+            </div>
+            <div class="t-card" id="c2" style="left:1095px;top:2072px;width:506px;height:357px">
+              <div class="t-side" style="left:0;top:357px;width:506px;height:14px;background:#24081a;transform-origin:50% 0;transform:rotateX(90deg)"></div><div class="t-side" style="left:0;top:-14px;width:506px;height:14px;background:#24081a;transform-origin:50% 100%;transform:rotateX(-90deg)"></div><div class="t-side" style="left:-14px;top:0;width:14px;height:357px;background:#24081a;transform-origin:100% 50%;transform:rotateY(90deg)"></div><div class="t-side" style="left:506px;top:0;width:14px;height:357px;background:#24081a;transform-origin:0 50%;transform:rotateY(-90deg)"></div>
+              <div class="t-face">
+                <div class="t-bg" style="background:linear-gradient(135deg, #6a1c46 0%, #55163a 55%, #3e0f28 100%)"></div>
+                <div class="t-grey" id="c2-grey"></div>
+                <svg class="t-orn" viewBox="0 0 506 357" aria-hidden="true"><g fill="none" stroke="#efe2b4" stroke-width="2" stroke-linecap="round" opacity="0.75"><path d="M161.0 40 H237.0 M269.0 40 H345.0 M237.0 40 L253.0 26 L269.0 40 L253.0 52 Z M245.0 30 L253.0 16 L261.0 30" /><path d="M22 293 q 0 42 42 42 M22 317 q 18 0 18 18" /><path d="M484 293 q 0 42 -42 42 M484 317 q -18 0 -18 18" /></g></svg>
+                <div class="t-txt" id="c2-txt" style="top:0;height:357px"><div class="t-glow" style="top:108px;font-size:90px">运营开支</div><div class="t-ttl" style="top:108px;font-size:90px">运营开支</div><div class="t-en" style="top:216px;font-size:28px">SG&amp;A Expenses</div></div>
+                <div class="t-xb" style="transform:rotate(35.2deg)"><i id="c2-x1" style="width:570px;height:71px;margin-left:-285px;margin-top:-36px"></i></div>
+                <div class="t-xb" style="transform:rotate(-35.2deg)"><i id="c2-x2" style="width:570px;height:71px;margin-left:-285px;margin-top:-36px"></i></div>
+                <div class="t-rim" id="c2-rim" style="border-color:#dcc2b2"></div>
+              </div>
+              <div class="t-hi" id="c2-hi" style="transform:translateZ(15px)"></div>
+            </div>
+            <div class="t-card" id="c3" style="left:3078px;top:2232px;width:617px;height:435px">
+              <div class="t-side" style="left:0;top:435px;width:617px;height:14px;background:#16291f;transform-origin:50% 0;transform:rotateX(90deg)"></div><div class="t-side" style="left:0;top:-14px;width:617px;height:14px;background:#16291f;transform-origin:50% 100%;transform:rotateX(-90deg)"></div><div class="t-side" style="left:-14px;top:0;width:14px;height:435px;background:#16291f;transform-origin:100% 50%;transform:rotateY(90deg)"></div><div class="t-side" style="left:617px;top:0;width:14px;height:435px;background:#16291f;transform-origin:0 50%;transform:rotateY(-90deg)"></div>
+              <div class="t-face">
+                <div class="t-bg" style="background:linear-gradient(135deg, #44705a 0%, #355d47 55%, #284a3b 100%)"></div>
+                <div class="t-grey" id="c3-grey"></div>
+                <svg class="t-orn" viewBox="0 0 617 435" aria-hidden="true"><g fill="none" stroke="#efe2b4" stroke-width="2" stroke-linecap="round" opacity="0.75"><path d="M216.5 40 H292.5 M324.5 40 H400.5 M292.5 40 L308.5 26 L324.5 40 L308.5 52 Z M300.5 30 L308.5 16 L316.5 30" /><path d="M22 371 q 0 42 42 42 M22 395 q 18 0 18 18" /><path d="M595 371 q 0 42 -42 42 M595 395 q -18 0 -18 18" /></g></svg>
+                <div class="t-txt" id="c3-txt" style="top:0;height:435px"><div class="t-glow" style="top:146px;font-size:92px">会员费</div><div class="t-ttl" style="top:146px;font-size:92px">会员费</div><div class="t-en" style="top:256px;font-size:30px">Membership Fees</div></div>
+                <div class="t-rim" id="c3-rim" style="border-color:#dfe6c8"></div>
+              </div>
+              <div class="t-hi" id="c3-hi" style="transform:translateZ(15px)"></div>
+            </div>
+            <div class="t-card" id="c4" style="left:1464px;top:1477px;width:427px;height:296px">
+              <div class="t-side" style="left:0;top:296px;width:427px;height:14px;background:#16283a;transform-origin:50% 0;transform:rotateX(90deg)"></div><div class="t-side" style="left:0;top:-14px;width:427px;height:14px;background:#16283a;transform-origin:50% 100%;transform:rotateX(-90deg)"></div><div class="t-side" style="left:-14px;top:0;width:14px;height:296px;background:#16283a;transform-origin:100% 50%;transform:rotateY(90deg)"></div><div class="t-side" style="left:427px;top:0;width:14px;height:296px;background:#16283a;transform-origin:0 50%;transform:rotateY(-90deg)"></div>
+              <div class="t-face">
+                <div class="t-bg" style="background:linear-gradient(135deg, #4a7a82 0%, #2f5770 55%, #253f60 100%)"></div>
+                <div class="t-grey" id="c4-grey"></div>
+                <svg class="t-orn" viewBox="0 0 427 296" aria-hidden="true"><g fill="none" stroke="#efe2b4" stroke-width="2" stroke-linecap="round" opacity="0.75"><path d="M121.5 40 H197.5 M229.5 40 H305.5 M197.5 40 L213.5 26 L229.5 40 L213.5 52 Z M205.5 30 L213.5 16 L221.5 30" /><path d="M22 232 q 0 42 42 42 M22 256 q 18 0 18 18" /><path d="M405 232 q 0 42 -42 42 M405 256 q -18 0 -18 18" /></g></svg>
+                <div class="t-txt" id="c4-txt" style="top:0;height:296px"><div class="t-glow" style="top:89px;font-size:76px">净销售额</div><div class="t-ttl" style="top:89px;font-size:76px">净销售额</div><div class="t-en" style="top:180px;font-size:23px">Net Sales</div></div>
+                <div class="t-rim" id="c4-rim" style="border-color:#d9e5cf"></div>
+              </div>
+              <div class="t-hi" id="c4-hi" style="transform:translateZ(15px)"></div>
+            </div>
+            <div class="t-card" id="c5" style="left:1148px;top:2482px;width:427px;height:296px">
+              <div class="t-side" style="left:0;top:296px;width:427px;height:14px;background:#16291f;transform-origin:50% 0;transform:rotateX(90deg)"></div><div class="t-side" style="left:0;top:-14px;width:427px;height:14px;background:#16291f;transform-origin:50% 100%;transform:rotateX(-90deg)"></div><div class="t-side" style="left:-14px;top:0;width:14px;height:296px;background:#16291f;transform-origin:100% 50%;transform:rotateY(90deg)"></div><div class="t-side" style="left:427px;top:0;width:14px;height:296px;background:#16291f;transform-origin:0 50%;transform:rotateY(-90deg)"></div>
+              <div class="t-face">
+                <div class="t-bg" style="background:linear-gradient(135deg, #44705a 0%, #355d47 55%, #284a3b 100%)"></div>
+                <div class="t-grey" id="c5-grey"></div>
+                <svg class="t-orn" viewBox="0 0 427 296" aria-hidden="true"><g fill="none" stroke="#efe2b4" stroke-width="2" stroke-linecap="round" opacity="0.75"><path d="M121.5 40 H197.5 M229.5 40 H305.5 M197.5 40 L213.5 26 L229.5 40 L213.5 52 Z M205.5 30 L213.5 16 L221.5 30" /><path d="M22 232 q 0 42 42 42 M22 256 q 18 0 18 18" /><path d="M405 232 q 0 42 -42 42 M405 256 q -18 0 -18 18" /></g></svg>
+                <div class="t-txt" id="c5-txt" style="top:0;height:296px"><div class="t-glow" style="top:76px;font-size:92px">净利润</div><div class="t-ttl" style="top:76px;font-size:92px">净利润</div><div class="t-en" style="top:187px;font-size:23px">Net Income</div></div>
+                <div class="t-rim" id="c5-rim" style="border-color:#dfe6c8"></div>
+              </div>
+              <div class="t-hi" id="c5-hi" style="transform:translateZ(15px)"></div>
+            </div>
+            <div class="t-card" id="c6" style="left:3459px;top:2851px;width:427px;height:296px">
+              <div class="t-side" style="left:0;top:296px;width:427px;height:14px;background:#0b0716;transform-origin:50% 0;transform:rotateX(90deg)"></div><div class="t-side" style="left:0;top:-14px;width:427px;height:14px;background:#0b0716;transform-origin:50% 100%;transform:rotateX(-90deg)"></div><div class="t-side" style="left:-14px;top:0;width:14px;height:296px;background:#0b0716;transform-origin:100% 50%;transform:rotateY(90deg)"></div><div class="t-side" style="left:427px;top:0;width:14px;height:296px;background:#0b0716;transform-origin:0 50%;transform:rotateY(-90deg)"></div>
+              <div class="t-face">
+                <div class="t-bg" style="background:linear-gradient(135deg, #2a1a4a 0%, #1c1236 55%, #120c24 100%)"></div>
+                <div class="t-grey" id="c6-grey"></div>
+                <svg class="t-orn" viewBox="0 0 427 296" aria-hidden="true"><g fill="none" stroke="#efe2b4" stroke-width="2" stroke-linecap="round" opacity="0.75"><path d="M121.5 40 H197.5 M229.5 40 H305.5 M197.5 40 L213.5 26 L229.5 40 L213.5 52 Z M205.5 30 L213.5 16 L221.5 30" /><path d="M22 232 q 0 42 42 42 M22 256 q 18 0 18 18" /><path d="M405 232 q 0 42 -42 42 M405 256 q -18 0 -18 18" /></g></svg>
+                <div class="t-txt" id="c6-txt" style="top:0;height:296px"><div class="t-glow" style="top:89px;font-size:76px">金星会员</div><div class="t-ttl" style="top:89px;font-size:76px">金星会员</div><div class="t-en" style="top:180px;font-size:23px">Gold Star</div></div>
+                <div class="t-rim" id="c6-rim" style="border-color:#d9cfe2"></div>
+              </div>
+              <div class="t-hi" id="c6-hi" style="transform:translateZ(15px)"></div>
+            </div>
+            <div class="t-card" id="c7" style="left:3945px;top:2136px;width:427px;height:296px">
+              <div class="t-side" style="left:0;top:296px;width:427px;height:14px;background:#0b0716;transform-origin:50% 0;transform:rotateX(90deg)"></div><div class="t-side" style="left:0;top:-14px;width:427px;height:14px;background:#0b0716;transform-origin:50% 100%;transform:rotateX(-90deg)"></div><div class="t-side" style="left:-14px;top:0;width:14px;height:296px;background:#0b0716;transform-origin:100% 50%;transform:rotateY(90deg)"></div><div class="t-side" style="left:427px;top:0;width:14px;height:296px;background:#0b0716;transform-origin:0 50%;transform:rotateY(-90deg)"></div>
+              <div class="t-face">
+                <div class="t-bg" style="background:linear-gradient(135deg, #2a1a4a 0%, #1c1236 55%, #120c24 100%)"></div>
+                <div class="t-grey" id="c7-grey"></div>
+                <svg class="t-orn" viewBox="0 0 427 296" aria-hidden="true"><g fill="none" stroke="#efe2b4" stroke-width="2" stroke-linecap="round" opacity="0.75"><path d="M121.5 40 H197.5 M229.5 40 H305.5 M197.5 40 L213.5 26 L229.5 40 L213.5 52 Z M205.5 30 L213.5 16 L221.5 30" /><path d="M22 232 q 0 42 42 42 M22 256 q 18 0 18 18" /><path d="M405 232 q 0 42 -42 42 M405 256 q -18 0 -18 18" /></g></svg>
+                <div class="t-txt" id="c7-txt" style="top:0;height:296px"><div class="t-glow" style="top:89px;font-size:76px">行政会员</div><div class="t-ttl" style="top:89px;font-size:76px">行政会员</div><div class="t-en" style="top:180px;font-size:23px">Executive</div></div>
+                <div class="t-rim" id="c7-rim" style="border-color:#d9cfe2"></div>
+              </div>
+              <div class="t-hi" id="c7-hi" style="transform:translateZ(15px)"></div>
+            </div>
+            <div class="t-lab" id="l1-lab" style="left:2084px;top:1675px"><span>减商品成本</span></div>
+            <div class="t-lab" id="l2-lab" style="left:1941px;top:2502px"><span>税 / <em>利息</em></span></div>
+            <div class="t-lab" id="l3-lab" style="left:3565px;top:2792px"><span>年费</span></div>
+            <div class="t-lab" id="l4-lab" style="left:3840px;top:2352px"><span>年费</span></div>
+            <div class="t-lab" id="l5-lab" style="left:1920px;top:1989px"><span>抵掉 <em>83%</em></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="t-vig"></div>
+    <!-- 主持人圆窗有意压在图上（原作也是）：收尾时“净利润”的注释和“税 / 利息”小签会滑到它下面 -->
+    <div id="t-host" data-layout-allow-occlusion>
+      <img src="assets/tex/set.png" alt="" />
+      <svg viewBox="830 60 900 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M1118 600 C1060 640 980 660 880 690 C700 740 610 820 590 1000 L560 1440 L2000 1440 L1970 1000 C1950 820 1860 740 1680 690 C1580 660 1500 640 1442 600 Z" fill="#4d4549" />
+        <rect x="1205" y="500" width="150" height="150" rx="40" fill="#5a5256" />
+        <ellipse cx="1280" cy="330" rx="165" ry="229" fill="#6e666a" />
+      </svg>
+      <div class="tag">本人出镜位</div>
+    </div>
+    <div id="t-src">单位：美元，2025 财年　来源：Costco 业绩公告</div>
+  </div>
+  <script>
+    (function () {
+      // 贴地的影子、注释、小签各抬高一点点，免得和地面打架（GSAP 管它们的 transform，所以 z 也交给 GSAP）
+      gsap.set(".t-shadow", { z: 0.5 });
+      gsap.set(".t-ann", { z: 1 });
+      gsap.set(".t-lab", { z: 3 });
+      const tl = gsap.timeline({ paused: true });
+      // 镜头（三层同一条补间）：倾角 51.07°、歪头 24.77° 固定；平面内慢转 -55.2° → -53.2°、往镜头推 2759 px（≈ 放大 1.16 倍），整场 8.0 秒 sine.inOut；2.6 秒起平移到“会员费”
+      tl.fromTo(".t-world", { z: 0, rotation: 24.77, rotationX: 51.07 }, { z: 2759, rotation: 24.77, rotationX: 51.07, duration: 8.0, ease: "sine.inOut" }, 0);
+      tl.fromTo(".t-spin", { rotation: -55.22 }, { rotation: -53.22, duration: 8.0, ease: "sine.inOut" }, 0);
+      tl.fromTo(".t-pan", { x: 59.2, y: 12.8 }, { x: -598.3, y: -20.1, duration: 5.4, ease: "sine.inOut" }, 2.6);
+      // 环：能量丝慢转、亮点反向转、亮度呼吸（有限次）
+      tl.fromTo("#t-ring-glow", { rotation: 0 }, { rotation: 14, duration: 8.0, ease: "none" }, 0);
+      tl.fromTo("#t-ring-spark", { rotation: 0 }, { rotation: -10, duration: 8.0, ease: "none" }, 0);
+      tl.fromTo("#t-ring-glow", { opacity: 0.82 }, { opacity: 1, duration: 1, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
+      tl.fromTo("#t-ringtxt", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 0.05);
+      // 卡片：每隔 0.15 秒落下一张，rotateY 90° → 0（0.5 秒，back.out），同时从 220 px 高处落到地上，影子跟着变深
+      tl.set("#c1", { visibility: "hidden" }, 0);
+      tl.set("#c1", { visibility: "visible" }, 0.00);
+      tl.fromTo("#c1", { rotationY: 90, z: 220 }, { rotationY: 0, z: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.00);
+      tl.fromTo("#c1-sh", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.in" }, 0.00);
+      tl.fromTo("#c1-ann", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.45);
+      tl.set("#c2", { visibility: "hidden" }, 0);
+      tl.set("#c2", { visibility: "visible" }, 0.15);
+      tl.fromTo("#c2", { rotationY: 90, z: 220 }, { rotationY: 0, z: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.15);
+      tl.fromTo("#c2-sh", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.in" }, 0.15);
+      tl.fromTo("#c2-ann", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.60);
+      tl.set("#c3", { visibility: "hidden" }, 0);
+      tl.set("#c3", { visibility: "visible" }, 0.30);
+      tl.fromTo("#c3", { rotationY: 90, z: 220 }, { rotationY: 0, z: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.30);
+      tl.fromTo("#c3-sh", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.in" }, 0.30);
+      tl.fromTo("#c3-ann", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.75);
+      tl.set("#c4", { visibility: "hidden" }, 0);
+      tl.set("#c4", { visibility: "visible" }, 0.45);
+      tl.fromTo("#c4", { rotationY: 90, z: 220 }, { rotationY: 0, z: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.45);
+      tl.fromTo("#c4-sh", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.in" }, 0.45);
+      tl.fromTo("#c4-ann", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.90);
+      tl.set("#c5", { visibility: "hidden" }, 0);
+      tl.set("#c5", { visibility: "visible" }, 0.60);
+      tl.fromTo("#c5", { rotationY: 90, z: 220 }, { rotationY: 0, z: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.60);
+      tl.fromTo("#c5-sh", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.in" }, 0.60);
+      tl.fromTo("#c5-ann", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 1.05);
+      tl.set("#c6", { visibility: "hidden" }, 0);
+      tl.set("#c6", { visibility: "visible" }, 0.75);
+      tl.fromTo("#c6", { rotationY: 90, z: 220 }, { rotationY: 0, z: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.75);
+      tl.fromTo("#c6-sh", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.in" }, 0.75);
+      tl.fromTo("#c6-ann", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 1.20);
+      tl.set("#c7", { visibility: "hidden" }, 0);
+      tl.set("#c7", { visibility: "visible" }, 0.90);
+      tl.fromTo("#c7", { rotationY: 90, z: 220 }, { rotationY: 0, z: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.90);
+      tl.fromTo("#c7-sh", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.in" }, 0.90);
+      tl.fromTo("#c7-ann", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 1.35);
+      // 彩带：卡落地后，起、平、落三段依次展开（0.12 + 0.22 + 0.14 秒）
+      tl.fromTo("#r1-s0", { scaleX: 0 }, { scaleX: 1, duration: 0.12, ease: "none" }, 0.35);
+      tl.fromTo("#r1-s1", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "none" }, 0.47);
+      tl.fromTo("#r1-s2", { scaleX: 0 }, { scaleX: 1, duration: 0.14, ease: "power2.out" }, 0.69);
+      tl.fromTo("#r2-s0", { scaleX: 0 }, { scaleX: 1, duration: 0.12, ease: "none" }, 0.50);
+      tl.fromTo("#r2-s1", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "none" }, 0.62);
+      tl.fromTo("#r2-s2", { scaleX: 0 }, { scaleX: 1, duration: 0.14, ease: "power2.out" }, 0.84);
+      tl.fromTo("#r3-s0", { scaleX: 0 }, { scaleX: 1, duration: 0.12, ease: "none" }, 0.65);
+      tl.fromTo("#r3-s1", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "none" }, 0.77);
+      tl.fromTo("#r3-s2", { scaleX: 0 }, { scaleX: 1, duration: 0.14, ease: "power2.out" }, 0.99);
+      // 细连线画出来（0.45 秒），箭头和小签随后弹出（scale 0.9 → 1，0.3 秒，back.out）
+      tl.fromTo("#l1-p", { attr: { "stroke-dashoffset": 319 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.45, ease: "power1.inOut" }, 0.95);
+      tl.fromTo("#l1-ah", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, 1.35);
+      tl.fromTo("#l1-lab", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 1.20);
+      tl.fromTo("#l2-p", { attr: { "stroke-dashoffset": 439 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.45, ease: "power1.inOut" }, 1.10);
+      tl.fromTo("#l2-ah", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, 1.50);
+      tl.fromTo("#l2-lab", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 1.35);
+      tl.fromTo("#l3-p", { attr: { "stroke-dashoffset": 166 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.45, ease: "power1.inOut" }, 1.25);
+      tl.fromTo("#l3-ah", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, 1.65);
+      tl.fromTo("#l3-lab", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 1.50);
+      tl.fromTo("#l4-p", { attr: { "stroke-dashoffset": 217 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.45, ease: "power1.inOut" }, 1.40);
+      tl.fromTo("#l4-ah", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, 1.80);
+      tl.fromTo("#l4-lab", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 1.65);
+      tl.fromTo("#l5-mp", { attr: { "stroke-dashoffset": 668 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.45, ease: "power1.inOut" }, 1.55);
+      tl.fromTo("#l5-ah", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, 1.95);
+      tl.fromTo("#l5-lab", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 1.80);
+      // 排除法：“抵掉”时商品毛利、运营开支变灰（0.4 秒），两道宽斜带打叉（各 0.3 秒），它们的彩带也变灰；净销售额压暗
+      tl.fromTo("#c1-grey", { opacity: 0 }, { opacity: 0.9, duration: 0.4, ease: "power2.out" }, 2.60);
+      tl.fromTo("#c1-txt", { opacity: 1 }, { opacity: 0.45, duration: 0.4, ease: "power2.out" }, 2.60);
+      tl.fromTo("#c1-rim", { opacity: 1 }, { opacity: 0.35, duration: 0.4, ease: "power2.out" }, 2.60);
+      tl.fromTo("#c1-x1", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 2.75);
+      tl.fromTo("#c1-x2", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 2.90);
+      tl.fromTo("#c1-ann", { opacity: 1 }, { opacity: 0.4, duration: 0.4, ease: "power2.out", immediateRender: false }, 2.60);
+      tl.fromTo("#c2-grey", { opacity: 0 }, { opacity: 0.9, duration: 0.4, ease: "power2.out" }, 2.70);
+      tl.fromTo("#c2-txt", { opacity: 1 }, { opacity: 0.45, duration: 0.4, ease: "power2.out" }, 2.70);
+      tl.fromTo("#c2-rim", { opacity: 1 }, { opacity: 0.35, duration: 0.4, ease: "power2.out" }, 2.70);
+      tl.fromTo("#c2-x1", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 2.85);
+      tl.fromTo("#c2-x2", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, 3.00);
+      tl.fromTo("#c2-ann", { opacity: 1 }, { opacity: 0.4, duration: 0.4, ease: "power2.out", immediateRender: false }, 2.70);
+      tl.fromTo(["#r1-s0 .g", "#r1-s1 .g", "#r1-s2 .g"], { opacity: 0 }, { opacity: 0.8, duration: 0.4, ease: "power2.out" }, 2.60);
+      tl.fromTo(["#r2-s0 .g", "#r2-s1 .g", "#r2-s2 .g"], { opacity: 0 }, { opacity: 0.8, duration: 0.4, ease: "power2.out" }, 2.60);
+      tl.fromTo("#c4-grey", { opacity: 0 }, { opacity: 0.75, duration: 0.4, ease: "power2.out" }, 2.70);
+      tl.fromTo("#c4-txt", { opacity: 1 }, { opacity: 0.5, duration: 0.4, ease: "power2.out" }, 2.70);
+      // 落到会员费：亮金边、卡抬高 36 px、影子拉开、彩带变亮、数字放大
+      tl.fromTo("#c3-hi", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 3.90);
+      tl.fromTo("#c3", { z: 0 }, { z: 36, duration: 0.5, ease: "power2.out", immediateRender: false }, 3.90);
+      tl.fromTo("#c3-sh", { x: 0, y: 0, scale: 1 }, { x: 18, y: 24, scale: 1.06, duration: 0.5, ease: "power2.out" }, 3.90);
+      tl.fromTo(["#r3-s0 .h", "#r3-s1 .h", "#r3-s2 .h"], { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 4.00);
+      tl.fromTo("#c3-ann1", { scale: 1 }, { scale: 1.18, transformOrigin: "50% 100%", duration: 0.3, ease: "back.out(2)" }, 4.45);
+      // “一半”：环上从会员费彩带的接口起画出 51% 的亮弧（0.7 秒），注释第二行“占营业利润 51%”出现
+      tl.fromTo(["#t-arc", "#t-arc-w"], { attr: { "stroke-dashoffset": 2469.3 } }, { attr: { "stroke-dashoffset": 1202.5 }, duration: 0.7, ease: "power2.out" }, 5.60);
+      tl.fromTo("#c3-ann2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 5.75);
+      window.__timelines["tree"] = tl;
+    })();
+  </script>
+</template>
